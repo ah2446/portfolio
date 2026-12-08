@@ -8,7 +8,7 @@ technologies:
   - Structural Design
 featured: true
 image: /assets/images/warren-cover.svg
-imagealt: Six-panel Warren truss with joints A to G on the bottom chord and H to M on the top chord; the top chord and end diagonals are drawn in red and all other members in blue
+imagealt: Six-panel Warren truss with joints A to G on the bottom members and H to M on the top members; the top members and end diagonals are drawn in red and all other members in blue
 ---
 
 > **AI use:** This project was completed with substantial help from an AI assistant (Claude, by Anthropic). The [AI Use Disclosure](#ai-use-disclosure) at the bottom of this page explains what it did and how the results were checked.
@@ -20,8 +20,8 @@ The Ithaca community needs a lightweight pedestrian bridge to cross a 12 m gorge
 | Result | Value | Requirement |
 |---|---|---|
 | Total truss mass (both trusses) | **217.4 kg** | Minimize |
-| Minimum factor of safety (buckling, top chord JK) | **3.00** | ≥ 2.0 ✓ |
-| Minimum factor of safety (yield, bottom chord CD) | **8.31** | ≥ 2.0 ✓ |
+| Minimum factor of safety (buckling, top member JK) | **3.00** | ≥ 2.0 ✓ |
+| Minimum factor of safety (yield, bottom member CD) | **8.31** | ≥ 2.0 ✓ |
 | Maximum vertical deflection (joint D) | **4.29 mm** | ≤ 25 mm ✓ |
 
 Most of the weight saving comes from sizing each member for the way it can actually fail. Members in tension only need enough area to avoid yielding, so they use the smaller tube. The larger tube is used only for the members carrying the most compression, where buckling governs.
@@ -53,33 +53,33 @@ The truss must:
 
 ![Initial sketches of the Pratt, Howe and Warren configurations considered, each with 6 panels]({{ "/assets/images/sketches.svg" | relative_url }})
 
-I considered three common truss layouts for the bridge: Pratt, Howe and Warren, each with six 2 m panels. I set the truss height to 2.0 m, the minimum allowed. A taller truss lowers the chord forces, but it also makes the diagonals longer, which adds material (see the height study further down).
+I considered three common truss layouts for the bridge: Pratt, Howe and Warren, each with six 2 m panels. I set the truss height to 2.0 m, the minimum allowed. A taller truss lowers the force in the top and bottom members, but it also makes the diagonals longer, which adds material (see the height study further down).
 
-**Chord forces.** Near midspan, the top and bottom chords act like the flanges of a beam. To estimate the chord force, I divided the maximum bending moment by the truss height:
+**Top and bottom member forces.** The top members are in compression and the bottom members in tension, and both carry their largest force at midspan. To estimate it, I used the method of sections: cut the truss through the middle panel and take moments about the joint at the cut. The moment there is the same as for a simply supported beam under a uniform load, and dividing it by the height gives the member force:
 
 ```text
 M_max = wL²/8 = (1.25)(12)²/8 = 22.5 kN·m
-F_chord ≈ M_max / h = 22.5 / 2.0 = 11.25 kN
+F_top ≈ F_bottom ≈ M_max / h = 22.5 / 2.0 = 11.25 kN
 ```
 
-At the same height, this is the same for all three layouts, so the chords did not decide the choice.
+This matches the force in JK from the method of joints below. At the same height, it is the same for all three layouts, so the top and bottom members did not decide the choice.
 
-**Web members.** The real difference between the layouts is in the web members. A diagonal's force is roughly the shear divided by sin θ, and the shear is largest next to the supports, where V = 7.50 − 1.25 = 6.25 kN:
+**Diagonals and verticals.** The real difference between the layouts is in the members connecting the top and bottom: the diagonals, plus the verticals in the Pratt and Howe. A diagonal's force is roughly the shear divided by sin θ, and the shear is largest next to the supports, where V = 7.50 − 1.25 = 6.25 kN:
 
-| Layout (6 panels, h = 2 m) | Diagonal angle | Longest compression web member | Force |
+| Layout (6 panels, h = 2 m) | Diagonal angle | Longest diagonal in compression | Force |
 |---|---|---|---|
-| Pratt | 45° | End post, 2.83 m | 6.25 / 0.707 = 8.84 kN |
+| Pratt | 45° | Sloped end member, 2.83 m | 6.25 / 0.707 = 8.84 kN |
 | Howe | 45° | Diagonals, 2.83 m | 6.25 / 0.707 = 8.84 kN |
 | Warren | 63.4° | End diagonal, 2.24 m | 6.25 / 0.894 = 6.99 kN |
 
-**Buckling.** Buckling is the limiting check for this bridge, and the Euler load drops with 1/L². Comparing the worst compression web member of each layout, using the same 40×40×2 mm tube (I = 73,365 mm⁴):
+**Buckling.** Buckling is the limiting check for this bridge, and the Euler load drops with 1/L². Comparing the worst compression diagonal in each layout, using the same 40×40×2 mm tube (I = 73,365 mm⁴):
 
 ```text
 Pratt / Howe:  P_cr = π²(200,000)(73,365) / 2828² = 18.1 kN  →  n = 18.1 / 8.84 = 2.05
 Warren:        P_cr = π²(200,000)(73,365) / 2236² = 29.0 kN  →  n = 29.0 / 6.99 = 4.15
 ```
 
-I selected the **Warren truss** because its worst compression web member is both shorter and less heavily loaded, which gives about twice the buckling margin with the same tube. Every web member is also the same length (2.236 m), which keeps fabrication simple.
+I selected the **Warren truss** because its worst compression diagonal is both shorter and less heavily loaded, which gives about twice the buckling margin with the same tube. Every diagonal is also the same length (2.236 m), which keeps fabrication simple.
 
 **Weight.** Mass is total member length × mass per metre, so I also compared the total member length of one truss:
 
@@ -97,13 +97,13 @@ The Warren truss uses only about 4% more length. Because its compression members
 - 6 panels × 2.00 m = 12.00 m span; the top joints H–M sit above the panel midpoints at h = 2.00 m
 - Diagonal length: L_d = √(1.0² + 2.0²) = √5 = 2.236 m
 - Diagonal angle: θ = arctan(2.0 / 1.0) = 63.43°, so sin θ = 2/√5 = 0.8944 and cos θ = 1/√5 = 0.4472
-- Joints: A–G along the bottom chord, H–M along the top chord
+- Joints: A–G along the bottom members, H–M along the top members
 
 ## Assumptions and Loading
 
 - Each side truss is planar, made of straight members, with ideal pin joints; there is a pin support at A and a roller at G.
 - The 30 kN pedestrian load is shared equally by the two trusses: **15 kN per truss**, or w = 15/12 = **1.25 kN/m**.
-- The deck transfers load to the bottom-chord joints by tributary length: **2.50 kN** at each interior joint B–F and **1.25 kN** at the end joints A and G.
+- The deck transfers load to the bottom joints in proportion to the length of deck each joint supports: **2.50 kN** at each interior joint B–F and **1.25 kN** at the end joints A and G.
 - Members carry axial force only. Each member's self-weight is split into two halves, applied at its two end joints (final check only).
 - Material: structural steel with σ_y = 345 MPa, E = 200 GPa, ρ = 7850 kg/m³.
 
@@ -183,7 +183,7 @@ Every member is first assumed to be in tension, so a negative result means compr
 | CJ, KE | 1.398 | C |
 | JD, DK | 1.398 | T |
 
-The pattern follows the truss's job as a beam. The chords carry the bending moment, so their forces grow toward midspan: the top chord is in compression and the bottom chord in tension. The diagonals carry the shear, so their forces get smaller toward midspan, and alternate between tension and compression.
+The truss works like a beam. The top and bottom members carry the bending, so their forces grow toward midspan, with the top members in compression and the bottom members in tension. The diagonals carry the shear, so their forces get smaller toward midspan, and alternate between tension and compression.
 
 ## Material and Cross-Section Selection
 
@@ -200,17 +200,17 @@ A = b² − (b − 2t)²          I = [b⁴ − (b − 2t)⁴] / 12
 
 | Member group | Governing check | Section |
 |---|---|---|
-| Top chord HI–LM (C) | Buckling, highest compression | 40×40×2 |
+| Top members HI–LM (C) | Buckling, highest compression | 40×40×2 |
 | End diagonals AH, MG (C) | Buckling, largest diagonal force | 40×40×2 |
-| Bottom chord AB–FG (T) | Yield | 30×30×2.5 |
+| Bottom members AB–FG (T) | Yield | 30×30×2.5 |
 | Interior diagonals (T and C) | Yield / buckling | 30×30×2.5 |
 
 ## Total Structural Mass
 
 ```text
-Top chord:       5 × 2.000 m = 10.000 m × 2.386 kg/m = 23.86 kg
+Top members:     5 × 2.000 m = 10.000 m × 2.386 kg/m = 23.86 kg
 End diagonals:   2 × 2.236 m =  4.472 m × 2.386 kg/m = 10.67 kg
-Bottom chord:    6 × 2.000 m = 12.000 m × 2.159 kg/m = 25.91 kg
+Bottom members:  6 × 2.000 m = 12.000 m × 2.159 kg/m = 25.91 kg
 Interior diags: 10 × 2.236 m = 22.361 m × 2.159 kg/m = 48.27 kg
                                          one truss = 108.71 kg
                                  total (2 trusses) = 217.42 kg
@@ -268,7 +268,7 @@ The truss was solved again by the method of joints with these joint loads:
 | BI, LF | 4.554 | 13.80 | 3.03 |
 | CJ, KE | 1.553 | 13.80 | 8.88 |
 
-The lowest buckling factor of safety is **n_b = 3.00** (top chord JK), which is ≥ 2 ✓. Buckling, not yield, is the limiting check, which is why the compression members drive the tube sizes.
+The lowest buckling factor of safety is **n_b = 3.00** (top member JK), which is ≥ 2 ✓. Buckling, not yield, is the limiting check, which is why the compression members drive the tube sizes.
 
 ## Vertical Deflection (Unit-Load Method)
 
@@ -300,27 +300,27 @@ where F_i are the real member forces (with self-weight). The virtual reactions a
 
 ## Comparison of Design Iterations
 
-**Height study.** I compared heights by hand using the same estimates as before: chord force ≈ M/h, end-diagonal force ≈ V / sin θ, and diagonal length = √(1² + h²). The masses use the final tube sizes, and the factors of safety use the pedestrian load only:
+**Height study.** I compared heights by hand using the same estimates as before: top/bottom member force ≈ M/h, end-diagonal force ≈ V / sin θ, and diagonal length = √(1² + h²). The masses use the final tube sizes, and the factors of safety use the pedestrian load only:
 
-| h (m) | Diagonal length (m) | Chord force (kN) | Total length per truss (m) | Mass (kg) | Interior diagonal BI, buckling n | Notes |
+| h (m) | Diagonal length (m) | Top/bottom member force (kN) | Total length per truss (m) | Mass (kg) | Interior diagonal BI, buckling n | Notes |
 |---|---|---|---|---|---|---|
 | 1.73 | 2.000 | 12.99 | 46.00 | 205.0 | 3.98 | **Rejected:** below the 2.0 m minimum height |
 | **2.00** | **2.236** | **11.25** | **48.83** | **217.4** | **3.29** | **Selected** |
 | 2.50 | 2.693 | 9.00 | 54.31 | 241.5 | 2.36 | 11% heavier |
 | 3.00 | 3.162 | 7.50 | 59.95 | 266.3 | 1.75 ✗ | Heavier, and BI buckles: it would need bigger tubes |
 
-A taller truss lowers the chord force, but every diagonal gets longer. That adds length, and because P_cr ∝ 1/L², the longer diagonals also lose buckling capacity. So the lightest design within the allowed range is at the minimum height, 2.0 m.
+A taller truss lowers the top and bottom member forces, but every diagonal gets longer. That adds length, and because P_cr ∝ 1/L², the longer diagonals also lose buckling capacity. So the lightest design within the allowed range is at the minimum height, 2.0 m.
 
 **Section iterations at h = 2.0 m:**
 
 | # | Change | Mass (kg) | Min FoS | δ_D (mm) | Result |
 |---|---|---|---|---|---|
 | 1 | All members 40×40×2 | 233.1 | 2.98 | 4.08 | Pass, but tension members are oversized |
-| 2 | Bottom chord → 30×30×2.5 | 227.6 | 2.99 | 4.22 | Pass |
+| 2 | Bottom members → 30×30×2.5 | 227.6 | 2.99 | 4.22 | Pass |
 | 3 | Tension diagonals → 30×30×2.5 | 221.5 | 3.00 | 4.27 | Pass |
 | 4 | Interior compression diagonals → 30×30×2.5 | **217.4** | **3.00** | **4.29** | **Pass, final** |
 | 5 | End diagonals AH, MG → 30×30×2.5 | 215.4 | 1.83 | 4.32 | **Fail:** AH buckles |
-| 6 | Top chord → 30×30×2.5 | 212.9 | 1.43 | 4.44 | **Fail:** JK buckles |
+| 6 | Top members → 30×30×2.5 | 212.9 | 1.43 | 4.44 | **Fail:** JK buckles |
 
 Each mass is Σ(length × mass per metre). Each pass/fail comes from the Euler check on the most critical member, using the forces above. For example:
 
@@ -329,17 +329,17 @@ Iteration 5:  AH as 30×30×2.5, L = 2.236 m:  P_cr = 13.80 kN,  n = 13.80 / 7.5
 Iteration 6:  JK as 30×30×2.5, L = 2.000 m:  P_cr = 17.25 kN,  n = 17.25 / 12.07 = 1.43 < 2 ✗
 ```
 
-Iterations 5 and 6 show that the top chord and end diagonals are already at the smallest tube that passes. The final design saves 15.7 kg (7%) compared with using one tube size everywhere.
+Iterations 5 and 6 show that the top members and end diagonals are already at the smallest tube that passes. The final design saves 15.7 kg (7%) compared with using one tube size everywhere.
 
 ## Final Design and Recommendations
 
-![Final design showing 40x40x2 top chord and end diagonals in red, 30x30x2.5 bottom chord and interior diagonals in blue, with member forces in kN]({{ "/assets/images/warren-final.svg" | relative_url }})
+![Final design showing 40x40x2 top members and end diagonals in red, 30x30x2.5 bottom members and interior diagonals in blue, with member forces in kN]({{ "/assets/images/warren-final.svg" | relative_url }})
 
-**Recommendation:** build two 6-panel Warren trusses, 12 m long and 2.0 m tall, spaced 2.0 m apart. Use 40×40×2 mm SHS for the top chord and the end diagonals, and 30×30×2.5 mm SHS for the bottom chord and interior diagonals. Both trusses together have a mass of **217.4 kg**, the minimum factor of safety is **3.00**, and the midspan deflection is **4.29 mm**. Every design requirement is met.
+**Recommendation:** build two 6-panel Warren trusses, 12 m long and 2.0 m tall, spaced 2.0 m apart. Use 40×40×2 mm SHS for the top members and the end diagonals, and 30×30×2.5 mm SHS for the bottom members and interior diagonals. Both trusses together have a mass of **217.4 kg**, the minimum factor of safety is **3.00**, and the midspan deflection is **4.29 mm**. Every design requirement is met.
 
 **Limitations and next steps:**
 - Check unsymmetric (half-span) pedestrian loading, which can increase the forces in the middle diagonals.
-- Brace the compression top chords laterally to prevent out-of-plane buckling, for example with cross-bracing between the two trusses.
+- Brace the top members sideways, since they are in compression, to prevent out-of-plane buckling, for example with cross-bracing between the two trusses.
 - Check local wall buckling of the thin-walled tubes and design the welded or bolted joints.
 - Check pedestrian-induced vibration: lightweight footbridges can be lively underfoot.
 - Account for corrosion (galvanizing or painting) and fatigue, since the bridge is outdoors through Ithaca winters.
