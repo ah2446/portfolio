@@ -338,11 +338,10 @@ Iterations 5 and 6 show that the top members and end diagonals are already at th
 **Recommendation:** build two 6-panel Warren trusses, 12 m long and 2.0 m tall, spaced 2.0 m apart. Use 40×40×2 mm SHS for the top members and the end diagonals, and 30×30×2.5 mm SHS for the bottom members and interior diagonals. Both trusses together have a mass of **217.4 kg**, the minimum factor of safety is **3.00**, and the midspan deflection is **4.29 mm**. Every design requirement is met.
 
 **Limitations and next steps:**
-- Check unsymmetric (half-span) pedestrian loading, which can increase the forces in the middle diagonals.
-- Brace the top members sideways, since they are in compression, to prevent out-of-plane buckling, for example with cross-bracing between the two trusses.
-- Check local wall buckling of the thin-walled tubes and design the welded or bolted joints.
-- Check pedestrian-induced vibration: lightweight footbridges can be lively underfoot.
-- Account for corrosion (galvanizing or painting) and fatigue, since the bridge is outdoors through Ithaca winters.
+- The analysis assumes ideal pin joints and loads applied only at the joints. Real welded or bolted joints behave slightly differently.
+- Only the full, evenly spread 30 kN load was checked. If people stood on just one half of the bridge, some diagonals would carry different forces, so that case should also be checked.
+- The self-weight check includes the truss members only, not the deck itself, which would add load to the bottom joints.
+- The tube sizes should be confirmed against a supplier's catalog, and the steel painted or galvanized against rust, since the bridge is outdoors.
 
 ## AI Use Disclosure
 
@@ -358,7 +357,7 @@ This project was completed with substantial help from **Claude (Anthropic's AI a
 
 **What Claude produced:**
 - The repository setup and **all** of the page content: the text, every table, and all six diagrams (initial sketches, whole-truss free-body diagram, joint free-body diagrams, dimensioned drawing, final design drawing and cover image).
-- A Python 2D truss stiffness-matrix model that Claude used behind the scenes to search options and cross-check numbers. The page itself relies only on hand methods (method of joints, M/h and V/sin θ estimates, Euler buckling, the unit-load method), and every number shown can be reproduced with a calculator.
+- A Python computer model of the truss that Claude used behind the scenes to search options and cross-check numbers. This is not a method covered in the course, and the page does not rely on it: every number shown comes from hand methods (method of joints, method of sections, Euler buckling, the unit-load method) and can be reproduced with a calculator.
 - The method-of-joints, stress, buckling, mass and unit-load deflection calculations shown above.
 
 **Iteration:**
