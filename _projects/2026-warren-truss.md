@@ -5,7 +5,7 @@ description: Lightweight 12 m steel footbridge for an Ithaca gorge, designed as 
 technologies:
   - Statics
   - Truss Analysis
-  - Python
+  - Structural Design
 featured: true
 image: /assets/images/warren-cover.svg
 imagealt: Six-panel Warren truss with joints A to G on the bottom chord and H to M on the top chord; the top chord and end diagonals are drawn in red and all other members in blue
@@ -81,7 +81,14 @@ Warren:        P_cr = π²(200,000)(73,365) / 2236² = 29.0 kN  →  n = 29.0 / 
 
 I selected the **Warren truss** because its worst compression web member is both shorter and less heavily loaded, which gives about twice the buckling margin with the same tube. Every web member is also the same length (2.236 m), which keeps fabrication simple.
 
-To make sure this choice did not cost extra weight, I checked the sized designs with a small Python truss model (stiffness method). The 6-panel layouts came out almost the same: Pratt 215 kg, Warren 217 kg and Howe 221 kg. The Warren design, however, has a minimum factor of safety of 3.00, compared with 2.29 for both the Pratt and the Howe. I also checked 4-panel versions. The lightest was a Howe truss at 201 kg, but it needs 3 m panels and 3.6 m compression end posts, so I kept the 6-panel Warren.
+**Weight.** Mass is total member length × mass per metre, so I also compared the total member length of one truss:
+
+```text
+Pratt / Howe:  bottom 12 + top 8 + verticals 5(2.0) + diagonals 6(2.828) = 46.97 m
+Warren:        bottom 12 + top 10 + diagonals 12(2.236)                  = 48.83 m
+```
+
+The Warren truss uses only about 4% more length. Because its compression members are shorter and carry less force, they can use smaller tubes than the 2.83 m Pratt or Howe members would need for the same safety factor. That more than offsets the extra length.
 
 ## Dimensioned Engineering Drawing
 
@@ -225,7 +232,7 @@ Half of each member's weight is added to each of its end joints:
 A_y = G_y = (15 + 1.066) / 2 = 8.033 kN
 ```
 
-The truss was solved again by the method of joints with these loads, and checked against the Python stiffness model:
+The truss was solved again by the method of joints with these joint loads:
 
 | Members | Force (kN) | Type | Section | Stress (MPa) | Yield FoS |
 |---|---|---|---|---|---|
@@ -289,20 +296,20 @@ where F_i are the real member forces (with self-weight). The virtual reactions a
 | JD, DK | 1.448 | +0.559 | 2.236 | 55,000 | 0.066 |
 | **Total** | | | | | **4.29 mm** |
 
-**δ_D = 4.29 mm ≤ 25 mm** ✓. D is the point of maximum deflection, and the stiffness model gives the same value.
+**δ_D = 4.29 mm ≤ 25 mm** ✓. D is at midspan, which is where a symmetric truss under symmetric load deflects the most.
 
 ## Comparison of Design Iterations
 
-**Height study.** The 6-panel Warren was re-sized at each height:
+**Height study.** I compared heights by hand using the same estimates as before: chord force ≈ M/h, end-diagonal force ≈ V / sin θ, and diagonal length = √(1² + h²). The masses use the final tube sizes, and the factors of safety use the pedestrian load only:
 
-| h (m) | Mass (kg) | Min FoS | δ_D (mm) | Notes |
-|---|---|---|---|---|
-| 1.73 | 203.2 | 2.23 | 5.28 | First attempt: equilateral triangles. **Rejected:** below the 2.0 m minimum height |
-| **2.00** | **217.4** | **3.00** | **4.29** | **Selected** |
-| 2.50 | 241.5 | 2.15 | 3.34 | Longer diagonals: more material |
-| 3.00 | 276.1 | 2.00 | 2.89 | Heaviest |
+| h (m) | Diagonal length (m) | Chord force (kN) | Total length per truss (m) | Mass (kg) | Interior diagonal BI, buckling n | Notes |
+|---|---|---|---|---|---|---|
+| 1.73 | 2.000 | 12.99 | 46.00 | 205.0 | 3.98 | **Rejected:** below the 2.0 m minimum height |
+| **2.00** | **2.236** | **11.25** | **48.83** | **217.4** | **3.29** | **Selected** |
+| 2.50 | 2.693 | 9.00 | 54.31 | 241.5 | 2.36 | 11% heavier |
+| 3.00 | 3.162 | 7.50 | 59.95 | 266.3 | 1.75 ✗ | Heavier, and BI buckles: it would need bigger tubes |
 
-A taller truss lowers the chord forces, but it makes the diagonals longer. That adds mass and makes the diagonals easier to buckle. So the lightest design within the allowed range is at the minimum height, 2.0 m.
+A taller truss lowers the chord force, but every diagonal gets longer. That adds length, and because P_cr ∝ 1/L², the longer diagonals also lose buckling capacity. So the lightest design within the allowed range is at the minimum height, 2.0 m.
 
 **Section iterations at h = 2.0 m:**
 
@@ -314,6 +321,13 @@ A taller truss lowers the chord forces, but it makes the diagonals longer. That 
 | 4 | Interior compression diagonals → 30×30×2.5 | **217.4** | **3.00** | **4.29** | **Pass, final** |
 | 5 | End diagonals AH, MG → 30×30×2.5 | 215.4 | 1.83 | 4.32 | **Fail:** AH buckles |
 | 6 | Top chord → 30×30×2.5 | 212.9 | 1.43 | 4.44 | **Fail:** JK buckles |
+
+Each mass is Σ(length × mass per metre). Each pass/fail comes from the Euler check on the most critical member, using the forces above. For example:
+
+```text
+Iteration 5:  AH as 30×30×2.5, L = 2.236 m:  P_cr = 13.80 kN,  n = 13.80 / 7.53 = 1.83 < 2 ✗
+Iteration 6:  JK as 30×30×2.5, L = 2.000 m:  P_cr = 17.25 kN,  n = 17.25 / 12.07 = 1.43 < 2 ✗
+```
 
 Iterations 5 and 6 show that the top chord and end diagonals are already at the smallest tube that passes. The final design saves 15.7 kg (7%) compared with using one tube size everywhere.
 
@@ -344,7 +358,7 @@ This project was completed with substantial help from **Claude (Anthropic's AI a
 
 **What Claude produced:**
 - The repository setup and **all** of the page content: the text, every table, and all six diagrams (initial sketches, whole-truss free-body diagram, joint free-body diagrams, dimensioned drawing, final design drawing and cover image).
-- A Python 2D truss stiffness-matrix model, used to compare 45 combinations of truss type, panel count and height, and to choose tube sizes.
+- A Python 2D truss stiffness-matrix model that Claude used behind the scenes to search options and cross-check numbers. The page itself relies only on hand methods (method of joints, M/h and V/sin θ estimates, Euler buckling, the unit-load method), and every number shown can be reproduced with a calculator.
 - The method-of-joints, stress, buckling, mass and unit-load deflection calculations shown above.
 
 **Iteration:**
@@ -352,8 +366,7 @@ This project was completed with substantial help from **Claude (Anthropic's AI a
 - After the assignment PDF was provided, that design was found to violate the 2.0–3.0 m height requirement. The truss was redesigned at h = 2.0 m, and the tension and compression diagonals were sized separately.
 
 **Verification:**
-- The hand method-of-joints results were checked against the Python stiffness model, and they match.
-- The unit-load deflection (4.29 mm) matches the stiffness-model displacement at D.
+- Claude cross-checked the method-of-joints forces and the unit-load deflection against its Python model, and they matched.
 - The joint-D equilibrium check closes to zero.
 - Total load: the reactions 2 × 8.033 kN equal 15 kN plus the 1.066 kN self-weight.
 
