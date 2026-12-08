@@ -7,7 +7,7 @@ technologies:
   - Truss Analysis
   - Python
 featured: true
-image: /assets/images/warren-truss.svg
+image: /assets/images/warren-truss-cover.svg
 imagealt: Line diagram of a six-panel equilateral Warren truss, joints A to G along the bottom chord and H to M along the top chord, with the top chord drawn in red and all other members in blue
 ---
 
