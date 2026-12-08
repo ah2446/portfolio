@@ -51,10 +51,7 @@ The truss must:
 
 ## Initial Sketches and Proposed Geometry
 
-{% comment %}
-ALEXANDER: put your hand-drawn initial sketches here, for example:
-![Hand sketches of Pratt, Howe and Warren options]({{ "/assets/images/sketches.jpg" | relative_url }})
-{% endcomment %}
+![Initial sketches of the Pratt, Howe and Warren configurations considered, each with 6 panels]({{ "/assets/images/sketches.svg" | relative_url }})
 
 Three common truss types were considered: Pratt, Howe and Warren. Each was checked with 4, 6 and 8 panels at heights from 2.0 m to 3.0 m. For every layout, the lightest tube sizes that met all the requirements were found with a small Python stiffness-matrix model. The lightest options were:
 
@@ -91,11 +88,7 @@ The 6-panel Warren was selected even though it is about 8% heavier than the 4-pa
 
 ## Free-Body Diagrams
 
-{% comment %}
-ALEXANDER: put your hand-drawn FBDs here: the whole truss, then joints A, H, B, I, C, J. For example:
-![FBD of the whole truss]({{ "/assets/images/fbd-global.jpg" | relative_url }})
-![Joint FBDs]({{ "/assets/images/fbd-joints.jpg" | relative_url }})
-{% endcomment %}
+![Free-body diagram of one side truss showing 1.25 kN loads at A and G, 2.50 kN loads at B to F, and reactions A_x, A_y and G_y]({{ "/assets/images/fbd-global.svg" | relative_url }})
 
 **Whole-truss equilibrium** (pedestrian load only):
 
@@ -106,6 +99,8 @@ ALEXANDER: put your hand-drawn FBDs here: the whole truss, then joints A, H, B, 
 ```
 
 ## Member-Force Analysis (Method of Joints)
+
+![Free-body diagrams of joints A, H, B, I, C and J with every member force drawn as tension]({{ "/assets/images/fbd-joints.svg" | relative_url }})
 
 Every member is first assumed to be in tension, so a negative result means compression. Because the truss and loading are symmetric about the vertical line through D, only the left half needs to be solved.
 
@@ -331,9 +326,10 @@ This project was completed with substantial help from **Claude (Anthropic's AI a
 3. Asked for a design that is different from the example page and lighter while still working.
 4. Asked whether the page fits the prompt and would earn a good grade.
 5. Uploaded this assignment's PDF and asked Claude to make sure every requirement and rule is met.
+6. Asked which diagrams were needed and asked Claude to draw them.
 
 **What Claude produced:**
-- The repository setup, the project page text, and the three computer-drawn diagrams (dimensioned drawing, final design drawing, cover image).
+- The repository setup and **all** of the page content: the text, every table, and all six diagrams (initial sketches, whole-truss free-body diagram, joint free-body diagrams, dimensioned drawing, final design drawing and cover image).
 - A Python 2D truss stiffness-matrix model, used to compare 45 combinations of truss type, panel count and height, and to choose tube sizes.
 - The method-of-joints, stress, buckling, mass and unit-load deflection calculations shown above.
 
@@ -348,6 +344,7 @@ This project was completed with substantial help from **Claude (Anthropic's AI a
 - Total load: the reactions 2 × 8.033 kN equal 15 kN plus the 1.066 kN self-weight.
 
 {% comment %}
-ALEXANDER: add your own verification here (for example, "I re-derived joints A, H and B by hand and got the same values"),
-plus a note that the hand-drawn sketches and FBDs are your own work. If the course wants the full conversation, link or attach it too.
+ALEXANDER: add your own exact prompts above, plus anything you checked yourself
+(for example, "I re-derived joints A, H and B by hand and got the same values").
+If the course wants the full conversation, link or attach it too.
 {% endcomment %}
