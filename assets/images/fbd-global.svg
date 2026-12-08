@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="Helvetica,Arial,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5f99"/></marker></defs>
+<rect width="1000" height="420" fill="#fff"/>
+<text x="500.0" y="30.0" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">Free-body diagram: one side truss (pedestrian load 15 kN)</text>
+<line x1="110.0" y1="250.0" x2="240.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="240.0" y1="250.0" x2="370.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="370.0" y1="250.0" x2="500.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="500.0" y1="250.0" x2="630.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="630.0" y1="250.0" x2="760.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="760.0" y1="250.0" x2="890.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="175.0" y1="120.0" x2="305.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="305.0" y1="120.0" x2="435.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="435.0" y1="120.0" x2="565.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="565.0" y1="120.0" x2="695.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="695.0" y1="120.0" x2="825.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="110.0" y1="250.0" x2="175.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="175.0" y1="120.0" x2="240.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="240.0" y1="250.0" x2="305.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="305.0" y1="120.0" x2="370.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="370.0" y1="250.0" x2="435.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="435.0" y1="120.0" x2="500.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="500.0" y1="250.0" x2="565.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="565.0" y1="120.0" x2="630.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="630.0" y1="250.0" x2="695.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="695.0" y1="120.0" x2="760.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<line x1="760.0" y1="250.0" x2="825.0" y2="120.0" stroke="#999" stroke-width="2"/>
+<line x1="825.0" y1="120.0" x2="890.0" y2="250.0" stroke="#999" stroke-width="2"/>
+<circle cx="110.0" cy="250.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="240.0" cy="250.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="370.0" cy="250.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="500.0" cy="250.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="630.0" cy="250.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="760.0" cy="250.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="890.0" cy="250.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="175.0" cy="120.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="305.0" cy="120.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="435.0" cy="120.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="565.0" cy="120.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="695.0" cy="120.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="825.0" cy="120.0" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<line x1="126.0" y1="256.0" x2="126.0" y2="296.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="126.0" y="312.0" font-size="11" text-anchor="middle" fill="#c0392b">1.25 kN</text>
+<text x="96.0" y="242.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">A</text>
+<line x1="240.0" y1="256.0" x2="240.0" y2="296.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="240.0" y="312.0" font-size="11" text-anchor="middle" fill="#c0392b">2.50 kN</text>
+<text x="228.0" y="242.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">B</text>
+<line x1="370.0" y1="256.0" x2="370.0" y2="296.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="370.0" y="312.0" font-size="11" text-anchor="middle" fill="#c0392b">2.50 kN</text>
+<text x="358.0" y="242.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">C</text>
+<line x1="500.0" y1="256.0" x2="500.0" y2="296.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="500.0" y="312.0" font-size="11" text-anchor="middle" fill="#c0392b">2.50 kN</text>
+<text x="488.0" y="242.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">D</text>
+<line x1="630.0" y1="256.0" x2="630.0" y2="296.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="630.0" y="312.0" font-size="11" text-anchor="middle" fill="#c0392b">2.50 kN</text>
+<text x="618.0" y="242.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">E</text>
+<line x1="760.0" y1="256.0" x2="760.0" y2="296.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="760.0" y="312.0" font-size="11" text-anchor="middle" fill="#c0392b">2.50 kN</text>
+<text x="748.0" y="242.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">F</text>
+<line x1="874.0" y1="256.0" x2="874.0" y2="296.0" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="874.0" y="312.0" font-size="11" text-anchor="middle" fill="#c0392b">1.25 kN</text>
+<text x="904.0" y="242.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">G</text>
+<text x="175.0" y="110.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">H</text>
+<text x="305.0" y="110.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">I</text>
+<text x="435.0" y="110.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">J</text>
+<text x="565.0" y="110.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">K</text>
+<text x="695.0" y="110.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">L</text>
+<text x="825.0" y="110.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">M</text>
+<line x1="98.0" y1="340.0" x2="98.0" y2="258.0" stroke="#1f5f99" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="94.0" y="355.0" font-size="13" text-anchor="end" fill="#1f5f99" font-weight="bold">A_y</text>
+<line x1="30.0" y1="250.0" x2="102.0" y2="250.0" stroke="#1f5f99" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="26.0" y="254.0" font-size="13" text-anchor="end" fill="#1f5f99" font-weight="bold">A_x</text>
+<line x1="902.0" y1="340.0" x2="902.0" y2="258.0" stroke="#1f5f99" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="906.0" y="355.0" font-size="13" text-anchor="start" fill="#1f5f99" font-weight="bold">G_y</text>
+<text x="500.0" y="375.0" font-size="12" text-anchor="middle" fill="#333">ΣF_x = 0 → A_x = 0   |   ΣM_A = 0 → G_y(12) − 15(6) = 0 → G_y = 7.50 kN   |   ΣF_y = 0 → A_y = 7.50 kN</text>
+<text x="500.0" y="405.0" font-size="11" text-anchor="middle" fill="#666">Pin at A (A_x, A_y), roller at G (G_y). Total load per truss = 5(2.50) + 2(1.25) = 15 kN. Final check adds member self-weight at each joint.</text>
+</svg>
