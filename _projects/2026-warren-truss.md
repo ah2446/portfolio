@@ -1,249 +1,353 @@
 ---
 layout: project
 title: Warren Truss Pedestrian Bridge
-description: Lightweight 12 m steel footbridge designed with an equilateral Warren truss and member-by-member section sizing
+description: Lightweight 12 m steel footbridge for an Ithaca gorge, designed as a 6-panel Warren truss with members sized by failure mode
 technologies:
   - Statics
   - Truss Analysis
   - Python
 featured: true
-image: /assets/images/warren-truss-cover.svg
-imagealt: Line diagram of a six-panel equilateral Warren truss, joints A to G along the bottom chord and H to M along the top chord, with the top chord drawn in red and all other members in blue
+image: /assets/images/warren-cover.svg
+imagealt: Six-panel Warren truss with joints A to G on the bottom chord and H to M on the top chord; the top chord and end diagonals are drawn in red and all other members in blue
 ---
 
-## Design Brief
+> **AI use:** This project was completed with substantial help from an AI assistant (Claude, by Anthropic). The [AI Use Disclosure](#ai-use-disclosure) at the bottom of this page explains what it did and how the results were checked.
 
-The task was to design a 12 m long pedestrian bridge that carries a uniformly distributed pedestrian load of 30 kN. The design needs a factor of safety of at least 2 against both yielding and buckling, and its midspan vertical deflection has to stay under 25 mm. Within those limits, the goal was to make the bridge as light as possible.
+## Executive Summary
 
-My approach was to pick a geometry that keeps compression members short, and then size each *group* of members separately instead of using one tube size everywhere. Members in tension only need enough area to avoid yielding. Members in compression are governed by buckling, so they are the only ones that need to be stiffer.
+The Ithaca community needs a lightweight pedestrian bridge to cross a 12 m gorge. The proposed design uses two identical **6-panel Warren trusses**, each **2.0 m tall**, placed 2.0 m apart. They are built from only two sizes of square hollow steel tube.
 
-## Geometry
+| Result | Value | Requirement |
+|---|---|---|
+| Total truss mass (both trusses) | **217.4 kg** | Minimize |
+| Minimum factor of safety (buckling, top chord JK) | **3.00** | ≥ 2.0 ✓ |
+| Minimum factor of safety (yield, bottom chord CD) | **8.31** | ≥ 2.0 ✓ |
+| Maximum vertical deflection (joint D) | **4.29 mm** | ≤ 25 mm ✓ |
 
-![Six-panel equilateral Warren truss with joint labels, supports and section colors]({{ "/assets/images/warren-truss.svg" | relative_url }})
+Most of the weight saving comes from sizing each member for the way it can actually fail. Members in tension only need enough area to avoid yielding, so they use the smaller tube. The larger tube is used only for the members carrying the most compression, where buckling governs.
 
-I chose a **Warren truss made of equilateral triangles**. The bottom chord is split into 6 panels of 2 m, and each top joint sits above the middle of a panel at a height of h = √3 m ≈ 1.73 m. This means:
+## Design Objectives and Requirements
 
-- **every member is exactly 2 m long**, and every diagonal sits at 60° from horizontal
-- there are no vertical members, so the truss has 23 members instead of 27
-- the longest compression member is only 2 m, which matters because Euler buckling load drops with 1/L²
+The truss must:
 
-The bridge uses two identical side trusses spaced 2 m apart, with the deck spanning between their bottom chords. The truss is statically determinate: 13 joints give 2(13) = 26 equations, and there are 23 members plus 3 reaction components.
+1. use a configuration suited to a 12 m span,
+2. use a material and cross-section chosen for each member,
+3. meet a factor of safety of at least 2.0, and
+4. be as light as possible while meeting every requirement.
+
+| Parameter | Specification | This design |
+|---|---|---|
+| Bridge span | 12 m | 12.0 m ✓ |
+| Truss height | 2.0–3.0 m | 2.0 m ✓ |
+| Bridge width | 2.0 m | Trusses 2.0 m apart ✓ |
+| Maximum vertical load | 30 kN, uniformly distributed | 15 kN per truss ✓ |
+| Minimum factor of safety | 2.0 | 3.00 ✓ |
+| Maximum vertical deflection | 25 mm | 4.29 mm ✓ |
+| Supports | Pin and roller | Pin at A, roller at G ✓ |
+| Configuration | Planar, pin-jointed, straight members | ✓ |
+| Rigid | — | Made entirely of triangles; m + r = 23 + 3 = 26 = 2j ✓ |
+| Symmetric about centerline | — | Symmetric about the vertical line through D ✓ |
+| Self-weight | Included in final check | ✓ |
+
+## Initial Sketches and Proposed Geometry
+
+{% comment %}
+ALEXANDER: put your hand-drawn initial sketches here, for example:
+![Hand sketches of Pratt, Howe and Warren options]({{ "/assets/images/sketches.jpg" | relative_url }})
+{% endcomment %}
+
+Three common truss types were considered: Pratt, Howe and Warren. Each was checked with 4, 6 and 8 panels at heights from 2.0 m to 3.0 m. For every layout, the lightest tube sizes that met all the requirements were found with a small Python stiffness-matrix model. The lightest options were:
+
+| Configuration | Height | Mass | Tube sizes used | Longest compression member |
+|---|---|---|---|---|
+| Howe, 4 panels | 2.0 m | 201 kg | 4 (up to 50×50) | 3.6 m (end post) |
+| Pratt, 4 panels | 2.0 m | 207 kg | 2 (up to 50×50) | 3.6 m (end post) |
+| Warren, 4 panels | 2.0 m | 214 kg | 3 (up to 50×50) | 3.0 m (top chord) |
+| **Warren, 6 panels (selected)** | **2.0 m** | **217 kg** | **2 (40×40 and 30×30)** | **2.24 m** |
+
+The 6-panel Warren was selected even though it is about 8% heavier than the 4-panel Howe. The reasons:
+
+- **Short members.** Every compression member is 2.24 m or less. Euler buckling capacity scales with 1/L², so short members can use small tubes.
+- **Shorter deck spans.** The deck spans only 2 m between bottom-chord joints, compared with 3 m for the 4-panel options. The deck framing is not part of this mass calculation, but a 3 m span would need heavier deck framing.
+- **Two tube sizes instead of four.** This simplifies purchasing and fabrication.
+- **No vertical members.** The truss has only 23 members, which means fewer joints to fabricate.
+
+## Dimensioned Engineering Drawing
+
+![Dimensioned elevation of the Warren truss with 2 m panels, 2 m height, 2.236 m diagonals at 63.4 degrees, and a section view showing the two trusses 2 m apart]({{ "/assets/images/warren-dimensioned.svg" | relative_url }})
+
+- 6 panels × 2.00 m = 12.00 m span; the top joints H–M sit above the panel midpoints at h = 2.00 m
+- Diagonal length: L_d = √(1.0² + 2.0²) = √5 = 2.236 m
+- Diagonal angle: θ = arctan(2.0 / 1.0) = 63.43°, so sin θ = 2/√5 = 0.8944 and cos θ = 1/√5 = 0.4472
+- Joints: A–G along the bottom chord, H–M along the top chord
 
 ## Assumptions and Loading
 
-- Each side truss is a planar, pin-jointed truss with a pin support at A and a roller at G.
-- The 30 kN pedestrian load is split equally between the two trusses, so each one carries 15 kN, or 1.25 kN/m.
-- The deck passes this load to the bottom chord joints by tributary length. That gives 2.5 kN at each interior joint B–F and 1.25 kN at each end joint A and G.
-- The self-weight of each member is included in the final check by putting half of it on each of its two end joints.
-- Steel properties: σ_y = 345 MPa, E = 200 GPa, ρ = 7850 kg/m³.
+- Each side truss is planar, made of straight members, with ideal pin joints; there is a pin support at A and a roller at G.
+- The 30 kN pedestrian load is shared equally by the two trusses: **15 kN per truss**, or w = 15/12 = **1.25 kN/m**.
+- The deck transfers load to the bottom-chord joints by tributary length: **2.50 kN** at each interior joint B–F and **1.25 kN** at the end joints A and G.
+- Members carry axial force only. Each member's self-weight is split into two halves, applied at its two end joints (final check only).
+- Material: structural steel with σ_y = 345 MPa, E = 200 GPa, ρ = 7850 kg/m³.
 
-## Reactions
+## Free-Body Diagrams
 
-By symmetry, each support takes half of the 15 kN:
+{% comment %}
+ALEXANDER: put your hand-drawn FBDs here: the whole truss, then joints A, H, B, I, C, J. For example:
+![FBD of the whole truss]({{ "/assets/images/fbd-global.jpg" | relative_url }})
+![Joint FBDs]({{ "/assets/images/fbd-joints.jpg" | relative_url }})
+{% endcomment %}
+
+**Whole-truss equilibrium** (pedestrian load only):
 
 ```text
-ΣM_A = 0:  G_y(12) − 15(6) = 0   →  G_y = 7.50 kN ↑
-ΣF_y = 0:  A_y + 7.50 − 15 = 0   →  A_y = 7.50 kN ↑
+ΣM_A = 0:  G_y(12) − 15(6) = 0        →  G_y = 7.50 kN ↑
+ΣF_y = 0:  A_y + G_y − 15 = 0         →  A_y = 7.50 kN ↑
 ΣF_x = 0:  A_x = 0
 ```
 
-## Method of Joints (pedestrian load only)
+## Member-Force Analysis (Method of Joints)
 
-All members are assumed to be in tension, so a negative result means compression. With 60° diagonals, sin 60° = 0.8660 and cos 60° = 0.5. Because the truss and its loading are symmetric about the vertical line through D, I only had to solve the left half.
+Every member is first assumed to be in tension, so a negative result means compression. Because the truss and loading are symmetric about the vertical line through D, only the left half needs to be solved.
 
-**Joint A**
+**Joint A** (net upward force 7.50 − 1.25 = 6.25 kN)
 ```text
-ΣF_y: 7.50 − 1.25 + F_AH sin60 = 0      →  F_AH = −7.217 kN  (C)
-ΣF_x: F_AB + F_AH cos60 = 0              →  F_AB = +3.608 kN  (T)
+ΣF_y: 6.25 + F_AH(0.8944) = 0              →  F_AH = −6.988 kN  (C)
+ΣF_x: F_AB + F_AH(0.4472) = 0              →  F_AB = +3.125 kN  (T)
 ```
 
-**Joint H** (top joint, no external load)
+**Joint H** (no external load)
 ```text
-ΣF_y: −F_AH sin60 − F_HB sin60 = 0       →  F_HB = +7.217 kN  (T)
-ΣF_x: −F_AH cos60 + F_HB cos60 + F_HI = 0 →  F_HI = −7.217 kN  (C)
+ΣF_y: −F_AH(0.8944) − F_HB(0.8944) = 0     →  F_HB = +6.988 kN  (T)
+ΣF_x: −F_AH(0.4472) + F_HB(0.4472) + F_HI = 0
+                                            →  F_HI = −6.250 kN  (C)
 ```
 
-**Joint B** (2.5 kN deck load)
+**Joint B** (2.50 kN down)
 ```text
-ΣF_y: F_HB sin60 + F_BI sin60 − 2.5 = 0  →  F_BI = −4.330 kN  (C)
-ΣF_x: −F_AB + F_BC − F_HB cos60 + F_BI cos60 = 0
-                                          →  F_BC = +9.382 kN  (T)
+ΣF_y: F_HB(0.8944) + F_BI(0.8944) − 2.50 = 0  →  F_BI = −4.193 kN  (C)
+ΣF_x: −F_AB + F_BC − F_HB(0.4472) + F_BI(0.4472) = 0
+                                               →  F_BC = +8.125 kN  (T)
 ```
 
 **Joint I**
 ```text
-ΣF_y: −F_BI sin60 − F_IC sin60 = 0       →  F_IC = +4.330 kN  (T)
-ΣF_x: −F_HI − F_BI cos60 + F_IC cos60 + F_IJ = 0
-                                          →  F_IJ = −11.547 kN (C)
+ΣF_y: −F_BI(0.8944) − F_IC(0.8944) = 0     →  F_IC = +4.193 kN  (T)
+ΣF_x: −F_HI − F_BI(0.4472) + F_IC(0.4472) + F_IJ = 0
+                                            →  F_IJ = −10.000 kN (C)
 ```
 
-**Joint C**
+**Joint C** (2.50 kN down)
 ```text
-ΣF_y: F_IC sin60 + F_CJ sin60 − 2.5 = 0  →  F_CJ = −1.443 kN  (C)
-ΣF_x: −F_BC + F_CD − F_IC cos60 + F_CJ cos60 = 0
-                                          →  F_CD = +12.269 kN (T)
+ΣF_y: F_IC(0.8944) + F_CJ(0.8944) − 2.50 = 0  →  F_CJ = −1.398 kN  (C)
+ΣF_x: −F_BC + F_CD − F_IC(0.4472) + F_CJ(0.4472) = 0
+                                               →  F_CD = +10.625 kN (T)
 ```
 
 **Joint J**
 ```text
-ΣF_y: −F_CJ sin60 − F_JD sin60 = 0       →  F_JD = +1.443 kN  (T)
-ΣF_x: −F_IJ − F_CJ cos60 + F_JD cos60 + F_JK = 0
-                                          →  F_JK = −12.990 kN (C)
+ΣF_y: −F_CJ(0.8944) − F_JD(0.8944) = 0     →  F_JD = +1.398 kN  (T)
+ΣF_x: −F_IJ − F_CJ(0.4472) + F_JD(0.4472) + F_JK = 0
+                                            →  F_JK = −11.250 kN (C)
 ```
 
-**Check at Joint D:** 1.443 sin60 + 1.443 sin60 − 2.5 = 0 ✓
-
-A useful pattern shows up here. The diagonal forces shrink toward midspan (7.2 → 4.3 → 1.4 kN) because they carry shear, while the chord forces grow toward midspan because they carry bending moment. The top chord is always in compression and the bottom chord is always in tension.
+**Check at joint D:** 2 × 1.398 × 0.8944 − 2.50 = 0 ✓
 
 | Members | Force (kN) | Type |
 |---|---|---|
-| AB, FG | 3.608 | Tension |
-| BC, EF | 9.382 | Tension |
-| CD, DE | 12.269 | Tension |
-| HI, LM | 7.217 | Compression |
-| IJ, KL | 11.547 | Compression |
-| JK | 12.990 | Compression |
-| AH, MG | 7.217 | Compression |
-| HB, FM | 7.217 | Tension |
-| BI, LF | 4.330 | Compression |
-| IC, EL | 4.330 | Tension |
-| CJ, KE | 1.443 | Compression |
-| JD, DK | 1.443 | Tension |
+| AB, FG | 3.125 | T |
+| BC, EF | 8.125 | T |
+| CD, DE | 10.625 | T |
+| HI, LM | 6.250 | C |
+| IJ, KL | 10.000 | C |
+| JK | 11.250 | C |
+| AH, MG | 6.988 | C |
+| HB, FM | 6.988 | T |
+| BI, LF | 4.193 | C |
+| IC, EL | 4.193 | T |
+| CJ, KE | 1.398 | C |
+| JD, DK | 1.398 | T |
 
-## Section Selection
+The pattern follows the truss's job as a beam. The chords carry the bending moment, so their forces grow toward midspan: the top chord is in compression and the bottom chord in tension. The diagonals carry the shear, so their forces get smaller toward midspan, and alternate between tension and compression.
 
-Instead of one tube size for the whole truss, I split the members into three groups based on what limits them:
+## Material and Cross-Section Selection
 
-| Group | Governing check | Section (square hollow steel) | A (mm²) | I (mm⁴) | Mass (kg/m) |
-|---|---|---|---|---|---|
-| Top chord (HI–LM) | Buckling, highest compression | 40 × 40 × 2 mm | 304 | 73,365 | 2.386 |
-| Bottom chord (AB–FG) | Yield, tension only | 30 × 30 × 2.5 mm | 275 | 34,948 | 2.159 |
-| Diagonals | Buckling of end diagonals | 30 × 30 × 2.5 mm | 275 | 34,948 | 2.159 |
+**Material:** structural steel (σ_y = 345 MPa). It is stiff, strong for its weight, easy to weld, and readily available as hollow tube.
 
-For a square tube with outer width b and wall thickness t:
+**Cross-section:** square hollow sections (SHS). Placing the material away from the centroid gives a high second moment of area I for the amount of material used, and it is the same about both axes. That makes SHS efficient for buckling-critical members.
 
 ```text
-A = b² − (b − 2t)²        I = [b⁴ − (b − 2t)⁴] / 12
+A = b² − (b − 2t)²          I = [b⁴ − (b − 2t)⁴] / 12
 
-40×40×2:    A = 40² − 36² = 304 mm²        I = (40⁴ − 36⁴)/12 = 73,365 mm⁴
-30×30×2.5:  A = 30² − 25² = 275 mm²        I = (30⁴ − 25⁴)/12 = 34,948 mm⁴
+40×40×2 mm:    A = 40² − 36² = 304 mm²     I = (40⁴ − 36⁴)/12 = 73,365 mm⁴    m = ρA = 2.386 kg/m
+30×30×2.5 mm:  A = 30² − 25² = 275 mm²     I = (30⁴ − 25⁴)/12 = 34,948 mm⁴    m = ρA = 2.159 kg/m
 ```
 
-Hollow tubes put the material far from the centroid, which gives a high I for the area used. That is exactly what a buckling-limited member needs.
-
-## Self-Weight
-
-```text
-Top chord:    5 members × 2 m × 2.386 kg/m = 23.86 kg
-Bottom chord: 6 members × 2 m × 2.159 kg/m = 25.91 kg
-Diagonals:   12 members × 2 m × 2.159 kg/m = 51.81 kg
-                                   one side = 101.58 kg
-                              both trusses = 203.16 kg
-W_side = 101.58 × 9.81 = 996 N ≈ 1.00 kN
-```
-
-Half of each member's weight goes to each of its end joints:
-
-| Joint(s) | Self-weight (kN) | Deck load (kN) | Total (kN) |
-|---|---|---|---|
-| A, G | 0.0424 | 1.25 | 1.2924 |
-| B – F | 0.0847 | 2.50 | 2.5847 |
-| H, M | 0.0658 | 0 | 0.0658 |
-| I – L | 0.0892 | 0 | 0.0892 |
-
-With self-weight, the reactions become A_y = G_y = (15 + 0.996)/2 = 8.00 kN. I re-solved the truss with these joint loads using the same method of joints, and checked the results with a short Python stiffness-matrix script.
-
-| Members | Force with self-weight (kN) | Type |
+| Member group | Governing check | Section |
 |---|---|---|
-| AB, FG | 3.872 | Tension |
-| BC, EF | 10.047 | Tension |
-| CD, DE | 13.134 | Tension |
-| HI, LM | 7.705 | Compression |
-| IJ, KL | 12.337 | Compression |
-| JK | 13.880 | Compression |
-| AH, MG | 7.743 | Compression |
-| HB, FM | 7.667 | Tension |
-| BI, LF | 4.683 | Compression |
-| IC, EL | 4.580 | Tension |
-| CJ, KE | 1.595 | Compression |
-| JD, DK | 1.492 | Tension |
+| Top chord HI–LM (C) | Buckling, highest compression | 40×40×2 |
+| End diagonals AH, MG (C) | Buckling, largest diagonal force | 40×40×2 |
+| Bottom chord AB–FG (T) | Yield | 30×30×2.5 |
+| Interior diagonals (T and C) | Yield / buckling | 30×30×2.5 |
 
-Self-weight only raises member forces by about 7%, since the whole structure weighs roughly 2 kN against a 30 kN live load.
-
-## Yield Check
+## Total Structural Mass
 
 ```text
-Bottom chord CD:  σ = 13,134 N / 275 mm² = 47.8 MPa   →  n = 345 / 47.8 = 7.22
-Top chord JK:     σ = 13,880 N / 304 mm² = 45.7 MPa   →  n = 345 / 45.7 = 7.56
-End diagonal AH:  σ =  7,743 N / 275 mm² = 28.2 MPa   →  n = 345 / 28.2 = 12.3
+Top chord:       5 × 2.000 m = 10.000 m × 2.386 kg/m = 23.86 kg
+End diagonals:   2 × 2.236 m =  4.472 m × 2.386 kg/m = 10.67 kg
+Bottom chord:    6 × 2.000 m = 12.000 m × 2.159 kg/m = 25.91 kg
+Interior diags: 10 × 2.236 m = 22.361 m × 2.159 kg/m = 48.27 kg
+                                         one truss = 108.71 kg
+                                 total (2 trusses) = 217.42 kg
+W_truss = 108.71 × 9.81 = 1066 N = 1.066 kN
 ```
 
-The minimum yield factor of safety is **7.22**, well above 2. Yielding is not what limits this design.
+## Final Verification Including Self-Weight
 
-## Buckling Check
+Half of each member's weight is added to each of its end joints:
 
-Each compression member is treated as a pinned–pinned Euler column with L = 2 m:
+| Joint(s) | Self-weight (kN) | Pedestrian load (kN) | Total (kN) |
+|---|---|---|---|
+| A, G | 0.0474 | 1.25 | 1.2974 |
+| B, C, D, E, F | 0.0897 | 2.50 | 2.5897 |
+| H, M | 0.0733 | 0 | 0.0733 |
+| I, J, K, L | 0.0942 | 0 | 0.0942 |
 
 ```text
-P_cr = π² E I / L²
-
-40×40×2:    P_cr = π²(200,000)(73,365) / 2000² = 36.20 kN
-30×30×2.5:  P_cr = π²(200,000)(34,948) / 2000² = 17.25 kN
+A_y = G_y = (15 + 1.066) / 2 = 8.033 kN
 ```
 
-| Member | Section | \|F\| (kN) | P_cr (kN) | n_b |
-|---|---|---|---|---|
-| JK (top chord, midspan) | 40×40×2 | 13.880 | 36.20 | 2.61 |
-| IJ, KL | 40×40×2 | 12.337 | 36.20 | 2.93 |
-| HI, LM | 40×40×2 | 7.705 | 36.20 | 4.70 |
-| AH, MG (end diagonals) | 30×30×2.5 | 7.743 | 17.25 | **2.23** |
-| BI, LF | 30×30×2.5 | 4.683 | 17.25 | 3.68 |
-| CJ, KE | 30×30×2.5 | 1.595 | 17.25 | 10.8 |
+The truss was solved again by the method of joints with these loads, and checked against the Python stiffness model:
 
-The governing member is the end diagonal AH (and MG by symmetry), with **n_b = 2.23 > 2** ✓.
+| Members | Force (kN) | Type | Section | Stress (MPa) | Yield FoS |
+|---|---|---|---|---|---|
+| AB, FG | 3.368 | T | 30×30×2.5 | 12.25 | 28.2 |
+| BC, EF | 8.736 | T | 30×30×2.5 | 31.77 | 10.9 |
+| CD, DE | 11.420 | T | 30×30×2.5 | **41.53** | **8.31** |
+| HI, LM | 6.699 | C | 40×40×2 | 22.04 | 15.7 |
+| IJ, KL | 10.725 | C | 40×40×2 | 35.28 | 9.78 |
+| JK | 12.067 | C | 40×40×2 | 39.69 | 8.69 |
+| AH, MG | 7.531 | C | 40×40×2 | 24.77 | 13.9 |
+| HB, FM | 7.449 | T | 30×30×2.5 | 27.09 | 12.7 |
+| BI, LF | 4.554 | C | 30×30×2.5 | 16.56 | 20.8 |
+| IC, EL | 4.448 | T | 30×30×2.5 | 16.18 | 21.3 |
+| CJ, KE | 1.553 | C | 30×30×2.5 | 5.65 | 61.1 |
+| JD, DK | 1.448 | T | 30×30×2.5 | 5.26 | 65.5 |
 
-## Deflection (Unit-Load Method)
+**Yield:** σ = F/A, and the factor of safety is n = σ_y / σ. The lowest value is in CD and DE: 345 / 41.53 = **8.31 ≥ 2** ✓
 
-To find the vertical deflection at midspan joint D, I applied a virtual 1 kN downward load at D and solved for the resulting member forces f_i. Then:
+**Buckling:** each compression member is treated as a pinned–pinned Euler column, so P_cr = π²EI / L² and n_b = P_cr / |F|.
+
+```text
+40×40×2,   L = 2.000 m:  P_cr = π²(200,000)(73,365)/2000² = 36.20 kN
+40×40×2,   L = 2.236 m:  P_cr = π²(200,000)(73,365)/2236² = 28.96 kN
+30×30×2.5, L = 2.236 m:  P_cr = π²(200,000)(34,948)/2236² = 13.80 kN
+```
+
+| Member | \|F\| (kN) | P_cr (kN) | n_b |
+|---|---|---|---|
+| HI, LM | 6.699 | 36.20 | 5.40 |
+| IJ, KL | 10.725 | 36.20 | 3.38 |
+| **JK** | **12.067** | **36.20** | **3.00** |
+| AH, MG | 7.531 | 28.96 | 3.85 |
+| BI, LF | 4.554 | 13.80 | 3.03 |
+| CJ, KE | 1.553 | 13.80 | 8.88 |
+
+The lowest buckling factor of safety is **n_b = 3.00** (top chord JK), which is ≥ 2 ✓. Buckling, not yield, is the limiting check, which is why the compression members drive the tube sizes.
+
+## Vertical Deflection (Unit-Load Method)
+
+A virtual 1 kN downward load is applied at midspan joint D. The resulting virtual member forces f_i are found the same way as the real forces. The deflection is then:
 
 ```text
 δ_D = Σ F_i f_i L_i / (E A_i)
 ```
 
-Because the sections differ, EA is not the same for every member: EA = 55,000 kN for the 30×30×2.5 tubes and 60,800 kN for the 40×40×2 tubes. Grouping the contributions:
+where F_i are the real member forces (with self-weight). The virtual reactions are 0.5 kN at each support, which gives:
 
-| Group | Σ F f L / EA (mm) |
-|---|---|
-| Bottom chord | 2.093 |
-| Top chord | 2.021 |
-| Diagonals | 1.166 |
-| **Total δ_D** | **5.28 mm** |
+| Members | F_i (kN) | f_i | L_i (m) | EA (kN) | F f L / EA (mm), both members |
+|---|---|---|---|---|---|
+| AB, FG | 3.368 | +0.250 | 2.000 | 55,000 | 0.061 |
+| BC, EF | 8.736 | +0.750 | 2.000 | 55,000 | 0.476 |
+| CD, DE | 11.420 | +1.250 | 2.000 | 55,000 | 1.038 |
+| HI, LM | −6.699 | −0.500 | 2.000 | 60,800 | 0.220 |
+| IJ, KL | −10.725 | −1.000 | 2.000 | 60,800 | 0.706 |
+| JK | −12.067 | −1.500 | 2.000 | 60,800 | 0.595 |
+| AH, MG | −7.531 | −0.559 | 2.236 | 60,800 | 0.310 |
+| HB, FM | 7.449 | +0.559 | 2.236 | 55,000 | 0.339 |
+| BI, LF | −4.554 | −0.559 | 2.236 | 55,000 | 0.207 |
+| IC, EL | 4.448 | +0.559 | 2.236 | 55,000 | 0.202 |
+| CJ, KE | −1.553 | −0.559 | 2.236 | 55,000 | 0.071 |
+| JD, DK | 1.448 | +0.559 | 2.236 | 55,000 | 0.066 |
+| **Total** | | | | | **4.29 mm** |
 
-That is **5.28 mm < 25 mm** ✓, under a quarter of the allowable. My Python stiffness model gives the same 5.28 mm, which confirms the hand calculation.
+**δ_D = 4.29 mm ≤ 25 mm** ✓. D is the point of maximum deflection, and the stiffness model gives the same value.
 
-## Design Iterations
+## Comparison of Design Iterations
 
-| Iteration | Sections | Total mass | n_yield | n_buckling | δ_D | Result |
-|---|---|---|---|---|---|---|
-| 1 | All members 40×40×2 | 219.5 kg | 7.52 | 2.60 | 4.99 mm | Passes |
-| 2 | Top 40×40×2, others 30×30×2.5 | **203.2 kg** | 7.22 | 2.23 | 5.28 mm | **Passes, lightest** |
-| 3 | Top 40×40×2, bottom 30×30×2.5, diagonals 30×30×2 | 183.9 kg | 7.27 | 1.89 | 5.51 mm | Fails buckling (AH) |
+**Height study.** The 6-panel Warren was re-sized at each height:
 
-Iteration 1 showed that one uniform section was oversized for most members: the tension members were working at less than 15% of yield. In iteration 2, I moved the bottom chord and diagonals down to 30×30×2.5, which saved 16 kg. In iteration 3, I tried thinner 30×30×2 diagonals, but the end diagonals' buckling factor dropped to 1.89. So the end diagonals set the lower limit on the diagonal size.
+| h (m) | Mass (kg) | Min FoS | δ_D (mm) | Notes |
+|---|---|---|---|---|
+| 1.73 | 203.2 | 2.23 | 5.28 | First attempt: equilateral triangles. **Rejected:** below the 2.0 m minimum height |
+| **2.00** | **217.4** | **3.00** | **4.29** | **Selected** |
+| 2.50 | 241.5 | 2.15 | 3.34 | Longer diagonals: more material |
+| 3.00 | 276.1 | 2.00 | 2.89 | Heaviest |
 
-I also compared other truss shapes and heights in Python before settling on this one. Shorter trusses (around 1.5 m) came out slightly lighter on paper. I kept the equilateral geometry because the 60° angles and equal 2 m members make it simpler to fabricate and to check by hand, and it gives more margin on deflection.
+A taller truss lowers the chord forces, but it makes the diagonals longer. That adds mass and makes the diagonals easier to buckle. So the lightest design within the allowed range is at the minimum height, 2.0 m.
 
-## Final Design
+**Section iterations at h = 2.0 m:**
 
-| Property | Value | Requirement |
-|---|---|---|
-| Truss type | Equilateral Warren, 6 panels, h = 1.73 m | — |
-| Sections | Top chord 40×40×2; bottom chord and diagonals 30×30×2.5 | — |
-| Total truss mass (both sides) | **203.2 kg** | Minimize |
-| Minimum yield factor of safety | 7.22 | ≥ 2 ✓ |
-| Minimum buckling factor of safety | 2.23 (end diagonals) | ≥ 2 ✓ |
-| Midspan deflection | 5.28 mm | < 25 mm ✓ |
+| # | Change | Mass (kg) | Min FoS | δ_D (mm) | Result |
+|---|---|---|---|---|---|
+| 1 | All members 40×40×2 | 233.1 | 2.98 | 4.08 | Pass, but tension members are oversized |
+| 2 | Bottom chord → 30×30×2.5 | 227.6 | 2.99 | 4.22 | Pass |
+| 3 | Tension diagonals → 30×30×2.5 | 221.5 | 3.00 | 4.27 | Pass |
+| 4 | Interior compression diagonals → 30×30×2.5 | **217.4** | **3.00** | **4.29** | **Pass, final** |
+| 5 | End diagonals AH, MG → 30×30×2.5 | 215.4 | 1.83 | 4.32 | **Fail:** AH buckles |
+| 6 | Top chord → 30×30×2.5 | 212.9 | 1.43 | 4.44 | **Fail:** JK buckles |
 
-The final bridge uses two equilateral Warren trusses and meets every requirement at **203 kg**. Three choices made it light: short 2 m compression members, sizing members by how they actually fail, and using a larger tube only for the top chord.
+Iterations 5 and 6 show that the top chord and end diagonals are already at the smallest tube that passes. The final design saves 15.7 kg (7%) compared with using one tube size everywhere.
 
-**Limitations:** These results are for an idealized pin-jointed model with static, symmetric loading. A full design would also need to check unsymmetric (half-span) pedestrian loading, lateral bracing of the top chord, connection design, and dynamic or vibration comfort. Thin-walled tubes also need a local-buckling check. Those were outside the scope of this project.
+## Final Design and Recommendations
+
+![Final design showing 40x40x2 top chord and end diagonals in red, 30x30x2.5 bottom chord and interior diagonals in blue, with member forces in kN]({{ "/assets/images/warren-final.svg" | relative_url }})
+
+**Recommendation:** build two 6-panel Warren trusses, 12 m long and 2.0 m tall, spaced 2.0 m apart. Use 40×40×2 mm SHS for the top chord and the end diagonals, and 30×30×2.5 mm SHS for the bottom chord and interior diagonals. Both trusses together have a mass of **217.4 kg**, the minimum factor of safety is **3.00**, and the midspan deflection is **4.29 mm**. Every design requirement is met.
+
+**Limitations and next steps:**
+- Check unsymmetric (half-span) pedestrian loading, which can increase the forces in the middle diagonals.
+- Brace the compression top chords laterally to prevent out-of-plane buckling, for example with cross-bracing between the two trusses.
+- Check local wall buckling of the thin-walled tubes and design the welded or bolted joints.
+- Check pedestrian-induced vibration: lightweight footbridges can be lively underfoot.
+- Account for corrosion (galvanizing or painting) and fatigue, since the bridge is outdoors through Ithaca winters.
+
+## AI Use Disclosure
+
+This project was completed with substantial help from **Claude (Anthropic's AI assistant)**, used through the Claude in Chrome extension. In keeping with the course's AI policy, here is what was used and how.
+
+**Prompts used (in order):**
+1. Asked Claude to look at a classmate's published portfolio page as a format example, along with the portfolio submission instructions.
+2. "yeah go please": approved Claude setting up the GitHub repository from the course template and turning on GitHub Pages.
+3. Asked for a design that is different from the example page and lighter while still working.
+4. Asked whether the page fits the prompt and would earn a good grade.
+5. Uploaded this assignment's PDF and asked Claude to make sure every requirement and rule is met.
+
+**What Claude produced:**
+- The repository setup, the project page text, and the three computer-drawn diagrams (dimensioned drawing, final design drawing, cover image).
+- A Python 2D truss stiffness-matrix model, used to compare 45 combinations of truss type, panel count and height, and to choose tube sizes.
+- The method-of-joints, stress, buckling, mass and unit-load deflection calculations shown above.
+
+**Iteration:**
+- Claude's first design used an equilateral Warren truss (h = 1.73 m), because the brief had been taken from the example page.
+- After the assignment PDF was provided, that design was found to violate the 2.0–3.0 m height requirement. The truss was redesigned at h = 2.0 m, and the tension and compression diagonals were sized separately.
+
+**Verification:**
+- The hand method-of-joints results were checked against the Python stiffness model, and they match.
+- The unit-load deflection (4.29 mm) matches the stiffness-model displacement at D.
+- The joint-D equilibrium check closes to zero.
+- Total load: the reactions 2 × 8.033 kN equal 15 kN plus the 1.066 kN self-weight.
+
+{% comment %}
+ALEXANDER: add your own verification here (for example, "I re-derived joints A, H and B by hand and got the same values"),
+plus a note that the hand-drawn sketches and FBDs are your own work. If the course wants the full conversation, link or attach it too.
+{% endcomment %}
