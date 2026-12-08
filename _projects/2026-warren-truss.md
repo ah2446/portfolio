@@ -53,21 +53,35 @@ The truss must:
 
 ![Initial sketches of the Pratt, Howe and Warren configurations considered, each with 6 panels]({{ "/assets/images/sketches.svg" | relative_url }})
 
-Three common truss types were considered: Pratt, Howe and Warren. Each was checked with 4, 6 and 8 panels at heights from 2.0 m to 3.0 m. For every layout, the lightest tube sizes that met all the requirements were found with a small Python stiffness-matrix model. The lightest options were:
+I considered three common truss layouts for the bridge: Pratt, Howe and Warren, each with six 2 m panels. I set the truss height to 2.0 m, the minimum allowed. A taller truss lowers the chord forces, but it also makes the diagonals longer, which adds material (see the height study further down).
 
-| Configuration | Height | Mass | Tube sizes used | Longest compression member |
-|---|---|---|---|---|
-| Howe, 4 panels | 2.0 m | 201 kg | 4 (up to 50×50) | 3.6 m (end post) |
-| Pratt, 4 panels | 2.0 m | 207 kg | 2 (up to 50×50) | 3.6 m (end post) |
-| Warren, 4 panels | 2.0 m | 214 kg | 3 (up to 50×50) | 3.0 m (top chord) |
-| **Warren, 6 panels (selected)** | **2.0 m** | **217 kg** | **2 (40×40 and 30×30)** | **2.24 m** |
+**Chord forces.** Near midspan, the top and bottom chords act like the flanges of a beam. To estimate the chord force, I divided the maximum bending moment by the truss height:
 
-The 6-panel Warren was selected even though it is about 8% heavier than the 4-panel Howe. The reasons:
+```text
+M_max = wL²/8 = (1.25)(12)²/8 = 22.5 kN·m
+F_chord ≈ M_max / h = 22.5 / 2.0 = 11.25 kN
+```
 
-- **Short members.** Every compression member is 2.24 m or less. Euler buckling capacity scales with 1/L², so short members can use small tubes.
-- **Shorter deck spans.** The deck spans only 2 m between bottom-chord joints, compared with 3 m for the 4-panel options. The deck framing is not part of this mass calculation, but a 3 m span would need heavier deck framing.
-- **Two tube sizes instead of four.** This simplifies purchasing and fabrication.
-- **No vertical members.** The truss has only 23 members, which means fewer joints to fabricate.
+At the same height, this is the same for all three layouts, so the chords did not decide the choice.
+
+**Web members.** The real difference between the layouts is in the web members. A diagonal's force is roughly the shear divided by sin θ, and the shear is largest next to the supports, where V = 7.50 − 1.25 = 6.25 kN:
+
+| Layout (6 panels, h = 2 m) | Diagonal angle | Longest compression web member | Force |
+|---|---|---|---|
+| Pratt | 45° | End post, 2.83 m | 6.25 / 0.707 = 8.84 kN |
+| Howe | 45° | Diagonals, 2.83 m | 6.25 / 0.707 = 8.84 kN |
+| Warren | 63.4° | End diagonal, 2.24 m | 6.25 / 0.894 = 6.99 kN |
+
+**Buckling.** Buckling is the limiting check for this bridge, and the Euler load drops with 1/L². Comparing the worst compression web member of each layout, using the same 40×40×2 mm tube (I = 73,365 mm⁴):
+
+```text
+Pratt / Howe:  P_cr = π²(200,000)(73,365) / 2828² = 18.1 kN  →  n = 18.1 / 8.84 = 2.05
+Warren:        P_cr = π²(200,000)(73,365) / 2236² = 29.0 kN  →  n = 29.0 / 6.99 = 4.15
+```
+
+I selected the **Warren truss** because its worst compression web member is both shorter and less heavily loaded, which gives about twice the buckling margin with the same tube. Every web member is also the same length (2.236 m), which keeps fabrication simple.
+
+To make sure this choice did not cost extra weight, I checked the sized designs with a small Python truss model (stiffness method). The 6-panel layouts came out almost the same: Pratt 215 kg, Warren 217 kg and Howe 221 kg. The Warren design, however, has a minimum factor of safety of 3.00, compared with 2.29 for both the Pratt and the Howe. I also checked 4-panel versions. The lightest was a Howe truss at 201 kg, but it needs 3 m panels and 3.6 m compression end posts, so I kept the 6-panel Warren.
 
 ## Dimensioned Engineering Drawing
 
