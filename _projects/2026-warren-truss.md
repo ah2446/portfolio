@@ -17,6 +17,8 @@ imagealt: Six-panel Warren truss with joints A to G on the bottom members and H 
 
 The Ithaca community needs a lightweight pedestrian bridge to cross a 12 m gorge. The proposed design uses two identical **6-panel Warren trusses**, each **2.0 m tall**, placed 2.0 m apart. They are built from only two sizes of square hollow steel tube.
 
+**Design objectives.** The goal was a truss for a 12 m span, 2.0–3.0 m tall and 2.0 m wide, carrying a 30 kN uniformly distributed pedestrian load with a factor of safety of at least 2.0 and a vertical deflection under 25 mm, while using as little material as possible. That meant choosing a suitable truss layout, selecting a material and cross-section for each member, and checking the final design with the members' self-weight included.
+
 | Result | Value | Requirement |
 |---|---|---|
 | Total mass of both longitudinal trusses (excluding deck, transverse bracing and connection hardware) | **217.4 kg** | Minimize |
@@ -25,29 +27,6 @@ The Ithaca community needs a lightweight pedestrian bridge to cross a 12 m gorge
 | Maximum vertical deflection (joint D, idealized truss) | **4.29 mm** | ≤ 25 mm ✓ |
 
 This is the lightest configuration among those evaluated. Most of the weight saving comes from sizing each member for the way it can actually fail. Members in tension only need enough area to avoid yielding, so they use the smaller tube. The larger tube is used only for the members carrying the most compression, where buckling governs.
-
-## Design Objectives and Requirements
-
-The truss must:
-
-1. use a configuration suited to a 12 m span,
-2. use a material and cross-section chosen for each member,
-3. meet a factor of safety of at least 2.0, and
-4. be as light as possible while meeting every requirement.
-
-| Parameter | Specification | This design |
-|---|---|---|
-| Bridge span | 12 m | 12.0 m ✓ |
-| Truss height | 2.0–3.0 m | 2.0 m ✓ |
-| Bridge width | 2.0 m | Trusses 2.0 m apart ✓ |
-| Maximum vertical load | 30 kN, uniformly distributed | 15 kN per truss ✓ |
-| Minimum factor of safety | 2.0 | 3.00 ✓ |
-| Maximum vertical deflection | 25 mm | 4.29 mm ✓ |
-| Supports | Pin and roller | Pin at A, roller at G ✓ |
-| Configuration | Planar, pin-jointed, straight members | ✓ |
-| Rigid | — | Made entirely of triangles; m + r = 23 + 3 = 26 = 2j ✓ |
-| Symmetric about centerline | — | Symmetric about the vertical line through D ✓ |
-| Self-weight | Included in final check | ✓ |
 
 ## Initial Sketches and Proposed Geometry
 
@@ -277,6 +256,22 @@ Iterations 5 and 6 show that the top members and end diagonals are already at th
 ## Final Design and Recommendations
 
 ![Hand-drawn final design: Warren truss with top members and end diagonals in 40x40x2 mm SHS and all other members in 30x30x2.5 mm SHS, 2 m panels and h = 2 m]({{ "/assets/images/hw-final-design.png" | relative_url }})
+
+**Requirements check:**
+
+| Parameter | Specification | This design |
+|---|---|---|
+| Bridge span | 12 m | 12.0 m ✓ |
+| Truss height | 2.0–3.0 m | 2.0 m ✓ |
+| Bridge width | 2.0 m | Trusses 2.0 m apart ✓ |
+| Maximum vertical load | 30 kN, uniformly distributed | 15 kN per truss ✓ |
+| Minimum factor of safety | 2.0 | 3.00 ✓ |
+| Maximum vertical deflection | 25 mm | 4.29 mm ✓ |
+| Supports | Pin and roller | Pin at A, roller at G ✓ |
+| Configuration | Planar, pin-jointed, straight members | ✓ |
+| Rigid | — | Made entirely of triangles; m + r = 23 + 3 = 26 = 2j ✓ |
+| Symmetric about centerline | — | Symmetric about the vertical line through D ✓ |
+| Self-weight | Included in final check | ✓ |
 
 **Recommendation:** build two 6-panel Warren trusses, 12 m long and 2.0 m tall, spaced 2.0 m apart. Use 40×40×2 mm SHS for the top members and the end diagonals, and 30×30×2.5 mm SHS for the bottom members and interior diagonals. Both trusses together have a mass of **217.4 kg** (excluding deck, transverse bracing and connection hardware), the minimum factor of safety is **3.00**, and the midspan deflection of the idealized truss is **4.29 mm**. Every design requirement is met, and this is the lightest configuration among those evaluated. It is not proven to be the lightest possible design.
 
