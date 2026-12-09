@@ -13,9 +13,9 @@ imagealt: Six-panel Warren truss with joints A to G on the bottom members and H 
 
 ## Executive Summary
 
-The Ithaca community needs a lightweight pedestrian bridge to cross a 12 m gorge. The proposed design uses two identical **6-panel Warren trusses**, each **2.0 m tall**, placed 2.0 m apart. They are built from only two sizes of square hollow steel tube.
+The Ithaca community needs a lightweight pedestrian bridge to cross a 12 m gorge. My proposed design uses two identical **6-panel Warren trusses**, each **2.0 m tall**, placed 2.0 m apart. They are built from only two sizes of square hollow steel tube.
 
-**Design objectives.** The goal was a truss for a 12 m span, 2.0–3.0 m tall and 2.0 m wide, carrying a 30 kN uniformly distributed pedestrian load with a factor of safety of at least 2.0 and a vertical deflection under 25 mm, while using as little material as possible. That meant choosing a suitable truss layout, selecting a material and cross-section for each member, and checking the final design with the members' self-weight included.
+**Design objectives.** The goal was a truss for a 12 m span, 2.0–3.0 m tall and 2.0 m wide, carrying a 30 kN uniformly distributed pedestrian load with a factor of safety of at least 2.0 and a vertical deflection under 25 mm, while using as little material as possible. That meant that I needed to choose a suitable truss layout, select a material and cross-section for each member, and check the final design with the members' self-weight included.
 
 | Result | Value | Requirement |
 |---|---|---|
@@ -237,7 +237,7 @@ Each mass is Σ(length × mass per metre). Each pass/fail comes from the Euler c
 
 Iterations 5 and 6 show that the top members and end diagonals are already at the smallest tube that passes. The final design saves 15.7 kg (7%) compared with using one tube size everywhere.
 
-## Final Design and Recommendations
+## Final Design (and recommendations)
 
 ![Hand-drawn final design: Warren truss with top members and end diagonals in 40x40x2 mm SHS and all other members in 30x30x2.5 mm SHS, 2 m panels and h = 2 m]({{ "/assets/images/hw-final-design.png" | relative_url }})
 
@@ -257,11 +257,10 @@ Iterations 5 and 6 show that the top members and end diagonals are already at th
 | Symmetric about centerline | — | Symmetric about the vertical line through D ✓ |
 | Self-weight | Included in final check | ✓ |
 
-**Recommendation:** build two 6-panel Warren trusses, 12 m long and 2.0 m tall, spaced 2.0 m apart. Use 40×40×2 mm SHS for the top members and the end diagonals, and 30×30×2.5 mm SHS for the bottom members and interior diagonals. Both trusses together have a mass of **217.4 kg** (excluding deck, transverse bracing and connection hardware), the minimum factor of safety is **3.00**, and the midspan deflection of the idealized truss is **4.29 mm**. Every design requirement is met, and this is the lightest configuration among those evaluated. It is not proven to be the lightest possible design.
+**Recommendation:** My recommendation is to build two 6-panel Warren trusses, 12 m long and 2.0 m tall, spaced 2.0 m apart. Use 40×40×2 mm SHS for the top members and the end diagonals, and 30×30×2.5 mm SHS for the bottom members and interior diagonals. Both trusses together have a mass of **217.4 kg** (excluding deck, transverse bracing and connection hardware), the minimum factor of safety is **3.00**, and the midspan deflection of the idealized truss is **4.29 mm**. Every design requirement is met, and this is the lightest configuration among those evaluated. It is not proven to be the lightest possible design.
 
 **Limitations and next steps:**
 - The Euler buckling checks treat each member as a pinned-pinned column buckling in the plane of the truss. I did not verify sideways (out-of-plane) buckling of the assembled bridge, local buckling of the thin hollow-tube walls, or the strength of the connections. These would need checking before construction.
 - The analysis assumes ideal pin joints and loads applied only at the joints. Real welded or bolted joints behave slightly differently.
 - Only the full, evenly spread 30 kN load was checked. If people stood on just one half of the bridge, some diagonals would carry different forces, so that case should also be checked.
-- The self-weight check includes the truss members only, not the deck itself, which would add load to the bottom joints.
-- The tube sizes should be confirmed against a supplier's catalog, and the steel painted or galvanized against rust, since the bridge is outdoors.
+- The self-weight check includes the truss members only, not the deck itself, which would definitely add load to the bottom joints.
