@@ -134,9 +134,7 @@ Half of each member's weight is added to each of its end joints:
 | H, M | 0.0733 | 0 | 0.0733 |
 | I, J, K, L | 0.0942 | 0 | 0.0942 |
 
-```text
-A_y = G_y = (15 + 1.066) / 2 = 8.033 kN
-```
+With the self-weight included, the reactions become A_y = G_y = (15 + 1.066) / 2 = **8.033 kN**.
 
 The truss was solved again by the method of joints with these joint loads:
 
@@ -174,13 +172,7 @@ The lowest buckling factor of safety is **n_b = 3.00** (top member JK), which is
 
 ## Vertical Deflection (Unit-Load Method)
 
-A virtual 1 kN downward load is applied at midspan joint D. The resulting virtual member forces f_i are found the same way as the real forces. The deflection is then:
-
-```text
-δ_D = Σ F_i f_i L_i / (E A_i)
-```
-
-where F_i are the real member forces (with self-weight) from the table above.
+A virtual 1 kN downward load is applied at midspan joint D. The resulting virtual member forces f_i are found the same way as the real forces, and F_i are the real member forces (with self-weight) from the table above.
 
 **Virtual forces f_i.** With only the 1 kN load at D, the reactions are A_y = G_y = 0.5 kN. The joint free-body diagrams are the same as in the member-force analysis, with only the loads changed:
 
@@ -210,11 +202,7 @@ where F_i are the real member forces (with self-weight) from the table above.
 | AH, MG | 18.828 |
 | **Sum** | **111.327** |
 
-```text
-δ_D = 135.306 / 55,000 + 111.327 / 60,800
-    = 0.002460 + 0.001831
-    = 0.004291 m = 4.29 mm
-```
+Adding the two groups gives δ_D = 135.306 / 55,000 + 111.327 / 60,800 = 0.002460 + 0.001831 = 0.004291 m = **4.29 mm**.
 
 **δ_D = 4.29 mm ≤ 25 mm** ✓. D is at midspan, which is where a symmetric truss under symmetric load deflects the most.
 
@@ -246,10 +234,8 @@ A taller truss lowers the top and bottom member forces, but every diagonal gets 
 
 Each mass is Σ(length × mass per metre). Each pass/fail comes from the Euler check on the most critical member, using the forces above. For example:
 
-```text
-Iteration 5:  AH as 30×30×2.5, L = 2.236 m:  P_cr = 13.80 kN,  n = 13.80 / 7.53 = 1.83 < 2 ✗
-Iteration 6:  JK as 30×30×2.5, L = 2.000 m:  P_cr = 17.25 kN,  n = 17.25 / 12.07 = 1.43 < 2 ✗
-```
+- **Iteration 5:** with AH as 30×30×2.5 (L = 2.236 m), P_cr = 13.80 kN, so n = 13.80 / 7.53 = 1.83 < 2 ✗
+- **Iteration 6:** with JK as 30×30×2.5 (L = 2.000 m), P_cr = 17.25 kN, so n = 17.25 / 12.07 = 1.43 < 2 ✗
 
 Iterations 5 and 6 show that the top members and end diagonals are already at the smallest tube that passes. The final design saves 15.7 kg (7%) compared with using one tube size everywhere.
 
