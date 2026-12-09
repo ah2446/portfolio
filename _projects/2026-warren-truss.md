@@ -19,12 +19,12 @@ The Ithaca community needs a lightweight pedestrian bridge to cross a 12 m gorge
 
 | Result | Value | Requirement |
 |---|---|---|
-| Total truss mass (both trusses) | **217.4 kg** | Minimize |
+| Total mass of both longitudinal trusses (excluding deck, transverse bracing and connection hardware) | **217.4 kg** | Minimize |
 | Minimum factor of safety (buckling, top member JK) | **3.00** | ≥ 2.0 ✓ |
 | Minimum factor of safety (yield, bottom member CD) | **8.31** | ≥ 2.0 ✓ |
-| Maximum vertical deflection (joint D) | **4.29 mm** | ≤ 25 mm ✓ |
+| Maximum vertical deflection (joint D, idealized truss) | **4.29 mm** | ≤ 25 mm ✓ |
 
-Most of the weight saving comes from sizing each member for the way it can actually fail. Members in tension only need enough area to avoid yielding, so they use the smaller tube. The larger tube is used only for the members carrying the most compression, where buckling governs.
+This is the lightest configuration among those evaluated. Most of the weight saving comes from sizing each member for the way it can actually fail. Members in tension only need enough area to avoid yielding, so they use the smaller tube. The larger tube is used only for the members carrying the most compression, where buckling governs.
 
 ## Design Objectives and Requirements
 
@@ -205,7 +205,9 @@ A = b² − (b − 2t)²          I = [b⁴ − (b − 2t)⁴] / 12
 | Bottom members AB–FG (T) | Yield | 30×30×2.5 |
 | Interior diagonals (T and C) | Yield / buckling | 30×30×2.5 |
 
-## Total Structural Mass
+## Total Truss Mass
+
+This mass covers the members of the two longitudinal trusses only. It excludes the deck, the transverse bracing between the trusses, and connection hardware (gusset plates, welds and bolts).
 
 ```text
 Top members:     5 × 2.000 m = 10.000 m × 2.386 kg/m = 23.86 kg
@@ -298,6 +300,8 @@ where F_i are the real member forces (with self-weight). The virtual reactions a
 
 **δ_D = 4.29 mm ≤ 25 mm** ✓. D is at midspan, which is where a symmetric truss under symmetric load deflects the most.
 
+This result comes only from the members stretching and shortening in the idealized pin-jointed truss. It does not include flexibility of the connections, deformation of the deck, or deformation of any bracing. With 4.29 mm against a 25 mm limit, there is a large margin for those effects.
+
 ## Comparison of Design Iterations
 
 **Height study.** I compared heights by hand using the same estimates as before: top/bottom member force ≈ M/h, end-diagonal force ≈ V / sin θ, and diagonal length = √(1² + h²). The masses use the final tube sizes, and the factors of safety use the pedestrian load only:
@@ -309,7 +313,7 @@ where F_i are the real member forces (with self-weight). The virtual reactions a
 | 2.50 | 2.693 | 9.00 | 54.31 | 241.5 | 2.36 | 11% heavier |
 | 3.00 | 3.162 | 7.50 | 59.95 | 266.3 | 1.75 ✗ | Heavier, and BI buckles: it would need bigger tubes |
 
-A taller truss lowers the top and bottom member forces, but every diagonal gets longer. That adds length, and because P_cr ∝ 1/L², the longer diagonals also lose buckling capacity. So the lightest design within the allowed range is at the minimum height, 2.0 m.
+A taller truss lowers the top and bottom member forces, but every diagonal gets longer. That adds length, and because P_cr ∝ 1/L², the longer diagonals also lose buckling capacity. Of the heights evaluated, the minimum height of 2.0 m gives the lightest design.
 
 **Section iterations at h = 2.0 m:**
 
@@ -335,9 +339,10 @@ Iterations 5 and 6 show that the top members and end diagonals are already at th
 
 ![Final design showing 40x40x2 top members and end diagonals in red, 30x30x2.5 bottom members and interior diagonals in blue, with member forces in kN]({{ "/assets/images/warren-final.svg" | relative_url }})
 
-**Recommendation:** build two 6-panel Warren trusses, 12 m long and 2.0 m tall, spaced 2.0 m apart. Use 40×40×2 mm SHS for the top members and the end diagonals, and 30×30×2.5 mm SHS for the bottom members and interior diagonals. Both trusses together have a mass of **217.4 kg**, the minimum factor of safety is **3.00**, and the midspan deflection is **4.29 mm**. Every design requirement is met.
+**Recommendation:** build two 6-panel Warren trusses, 12 m long and 2.0 m tall, spaced 2.0 m apart. Use 40×40×2 mm SHS for the top members and the end diagonals, and 30×30×2.5 mm SHS for the bottom members and interior diagonals. Both trusses together have a mass of **217.4 kg** (excluding deck, transverse bracing and connection hardware), the minimum factor of safety is **3.00**, and the midspan deflection of the idealized truss is **4.29 mm**. Every design requirement is met, and this is the lightest configuration among those evaluated. It is not proven to be the lightest possible design.
 
 **Limitations and next steps:**
+- The Euler buckling checks treat each member as a pinned-pinned column buckling in the plane of the truss. I did not verify sideways (out-of-plane) buckling of the assembled bridge, local buckling of the thin hollow-tube walls, or the strength of the connections. These would need checking before construction.
 - The analysis assumes ideal pin joints and loads applied only at the joints. Real welded or bolted joints behave slightly differently.
 - Only the full, evenly spread 30 kN load was checked. If people stood on just one half of the bridge, some diagonals would carry different forces, so that case should also be checked.
 - The self-weight check includes the truss members only, not the deck itself, which would add load to the bottom joints.
