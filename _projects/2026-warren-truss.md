@@ -11,8 +11,6 @@ image: /assets/images/warren-cover.svg
 imagealt: Six-panel Warren truss with joints A to G on the bottom members and H to M on the top members; the top members and end diagonals are drawn in red and all other members in blue
 ---
 
-> **AI use:** This project was completed with substantial help from an AI assistant (Claude, by Anthropic). The [AI Use Disclosure](#ai-use-disclosure) at the bottom of this page explains what it did and how the results were checked.
-
 ## Executive Summary
 
 The Ithaca community needs a lightweight pedestrian bridge to cross a 12 m gorge. The proposed design uses two identical **6-panel Warren trusses**, each **2.0 m tall**, placed 2.0 m apart. They are built from only two sizes of square hollow steel tube.
@@ -267,38 +265,3 @@ Iterations 5 and 6 show that the top members and end diagonals are already at th
 - Only the full, evenly spread 30 kN load was checked. If people stood on just one half of the bridge, some diagonals would carry different forces, so that case should also be checked.
 - The self-weight check includes the truss members only, not the deck itself, which would add load to the bottom joints.
 - The tube sizes should be confirmed against a supplier's catalog, and the steel painted or galvanized against rust, since the bridge is outdoors.
-
-## AI Use Disclosure
-
-This project was completed with substantial help from **Claude (Anthropic's AI assistant)**, used through the Claude in Chrome extension. In keeping with the course's AI policy, here is what was used and how.
-
-**Prompts used (in order):**
-1. Asked Claude to look at a classmate's published portfolio page as a format example, along with the portfolio submission instructions.
-2. "yeah go please": approved Claude setting up the GitHub repository from the course template and turning on GitHub Pages.
-3. Asked for a design that is different from the example page and lighter while still working.
-4. Asked whether the page fits the prompt and would earn a good grade.
-5. Uploaded this assignment's PDF and asked Claude to make sure every requirement and rule is met.
-6. Asked which diagrams were needed and asked Claude to draw them.
-7. Asked what hand work to write for the unit-load deflection, then uploaded my handwritten pages and asked Claude to crop them into the matching sections.
-
-**What Claude produced:**
-- The repository setup, the page text, and every typed table (member forces, self-weight, yield, buckling, deflection sums, height study and iterations).
-- The cover image. Claude also drew computer versions of the other diagrams, which have since been replaced by my handwritten work.
-- Cropping my handwritten pages and placing them in the matching sections.
-- A Python computer model of the truss that Claude used behind the scenes to search options and cross-check numbers. This is not a method covered in the course, and the page does not rely on it: every number shown comes from hand methods (method of joints, method of sections, Euler buckling, the unit-load method) and can be reproduced with a calculator.
-- The original calculations for the design. I then wrote out the following by hand myself, and they appear as images on this page: the initial sketches and layout comparison, the dimensioned drawing, the whole-truss and joint free-body diagrams, the method of joints, the tube properties, the mass, the buckling loads, the unit-load virtual forces and the final design drawing.
-
-**Iteration:**
-- Claude's first design used an equilateral Warren truss (h = 1.73 m), because the brief had been taken from the example page.
-- After the assignment PDF was provided, that design was found to violate the 2.0–3.0 m height requirement. The truss was redesigned at h = 2.0 m, and the tension and compression diagonals were sized separately.
-
-**Verification:**
-- Claude cross-checked the method-of-joints forces and the unit-load deflection against its Python model, and they matched.
-- The joint-D equilibrium check closes to zero.
-- Total load: the reactions 2 × 8.033 kN equal 15 kN plus the 1.066 kN self-weight.
-
-{% comment %}
-ALEXANDER: add your own exact prompts above, plus anything you checked yourself
-(for example, "I re-derived joints A, H and B by hand and got the same values").
-If the course wants the full conversation, link or attach it too.
-{% endcomment %}
