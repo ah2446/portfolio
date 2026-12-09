@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Warren Truss Pedestrian Bridge
-description: Lightweight 12 m steel footbridge for an Ithaca gorge, designed as a 6-panel Warren truss with members sized by failure mode
+description: Lightweight 12 m steel footbridge designed as a 6-panel Warren truss with members sized by failure mode. Designed with the intention of helping out the Ithaca community!
 technologies:
   - Statics
   - Truss Analysis
