@@ -51,48 +51,31 @@ The truss must:
 
 ## Initial Sketches and Proposed Geometry
 
-![Initial sketches of the Pratt, Howe and Warren configurations considered, each with 6 panels]({{ "/assets/images/sketches.svg" | relative_url }})
+![Hand sketches of the Pratt, Howe and Warren designs, each with six 2 m panels and h = 2 m, with the Warren marked as the chosen design]({{ "/assets/images/hw-sketches.png" | relative_url }})
 
 I considered three common truss layouts for the bridge: Pratt, Howe and Warren, each with six 2 m panels. I set the truss height to 2.0 m, the minimum allowed. A taller truss lowers the force in the top and bottom members, but it also makes the diagonals longer, which adds material (see the height study further down).
 
 **Top and bottom member forces.** The top members are in compression and the bottom members in tension, and both carry their largest force at midspan. To estimate it, I used the method of sections: cut the truss through the middle panel and take moments about the joint at the cut. The moment there is the same as for a simply supported beam under a uniform load, and dividing it by the height gives the member force:
 
-```text
-M_max = wL²/8 = (1.25)(12)²/8 = 22.5 kN·m
-F_top ≈ F_bottom ≈ M_max / h = 22.5 / 2.0 = 11.25 kN
-```
-
 This matches the force in JK from the method of joints below. At the same height, it is the same for all three layouts, so the top and bottom members did not decide the choice.
 
 **Diagonals and verticals.** The real difference between the layouts is in the members connecting the top and bottom: the diagonals, plus the verticals in the Pratt and Howe. A diagonal's force is roughly the shear divided by sin θ, and the shear is largest next to the supports, where V = 7.50 − 1.25 = 6.25 kN:
 
-| Layout (6 panels, h = 2 m) | Diagonal angle | Longest diagonal in compression | Force |
-|---|---|---|---|
-| Pratt | 45° | Sloped end member, 2.83 m | 6.25 / 0.707 = 8.84 kN |
-| Howe | 45° | Diagonals, 2.83 m | 6.25 / 0.707 = 8.84 kN |
-| Warren | 63.4° | End diagonal, 2.24 m | 6.25 / 0.894 = 6.99 kN |
-
 **Buckling.** Buckling is the limiting check for this bridge, and the Euler load drops with 1/L². Comparing the worst compression diagonal in each layout, using the same 40×40×2 mm tube (I = 73,365 mm⁴):
 
-```text
-Pratt / Howe:  P_cr = π²(200,000)(73,365) / 2828² = 18.1 kN  →  n = 18.1 / 8.84 = 2.05
-Warren:        P_cr = π²(200,000)(73,365) / 2236² = 29.0 kN  →  n = 29.0 / 6.99 = 4.15
-```
+![Hand calculations: midspan moment 22.5 kN·m and top/bottom force 11.25 kN, a table of the longest compression diagonal in each layout, and the Euler buckling comparison giving n = 2.05 for Pratt/Howe and 4.15 for Warren]({{ "/assets/images/hw-layout-comparison.png" | relative_url }})
 
 I selected the **Warren truss** because its worst compression diagonal is both shorter and less heavily loaded, which gives about twice the buckling margin with the same tube. Every diagonal is also the same length (2.236 m), which keeps fabrication simple.
 
 **Weight.** Mass is total member length × mass per metre, so I also compared the total member length of one truss:
 
-```text
-Pratt / Howe:  bottom 12 + top 8 + verticals 5(2.0) + diagonals 6(2.828) = 46.97 m
-Warren:        bottom 12 + top 10 + diagonals 12(2.236)                  = 48.83 m
-```
+![Hand calculation of total member length: 46.97 m for Pratt/Howe and 48.83 m for Warren]({{ "/assets/images/hw-length-comparison.png" | relative_url }})
 
 The Warren truss uses only about 4% more length. Because its compression members are shorter and carry less force, they can use smaller tubes than the 2.83 m Pratt or Howe members would need for the same safety factor. That more than offsets the extra length.
 
 ## Dimensioned Engineering Drawing
 
-![Dimensioned elevation of the Warren truss with 2 m panels, 2 m height, 2.236 m diagonals at 63.4 degrees, and a section view showing the two trusses 2 m apart]({{ "/assets/images/warren-dimensioned.svg" | relative_url }})
+![Hand-drawn dimensioned elevation of the Warren truss with 2 m panels, h = 2 m, 2.236 m diagonals at 63.4 degrees, and an end view showing the two trusses 2 m apart]({{ "/assets/images/hw-dimensioned-drawing.png" | relative_url }})
 
 - 6 panels × 2.00 m = 12.00 m span; the top joints H–M sit above the panel midpoints at h = 2.00 m
 - Diagonal length: L_d = √(1.0² + 2.0²) = √5 = 2.236 m
@@ -109,62 +92,15 @@ The Warren truss uses only about 4% more length. Because its compression members
 
 ## Free-Body Diagrams
 
-![Free-body diagram of one side truss showing 1.25 kN loads at A and G, 2.50 kN loads at B to F, and reactions A_x, A_y and G_y]({{ "/assets/images/fbd-global.svg" | relative_url }})
-
-**Whole-truss equilibrium** (pedestrian load only):
-
-```text
-ΣM_A = 0:  G_y(12) − 15(6) = 0        →  G_y = 7.50 kN ↑
-ΣF_y = 0:  A_y + G_y − 15 = 0         →  A_y = 7.50 kN ↑
-ΣF_x = 0:  A_x = 0
-```
+![Hand-drawn free-body diagram of one side truss with 1.25 kN at A and G, 2.5 kN at B to F, reactions A_x, A_y and G_y, and the equilibrium equations giving A_y = G_y = 7.50 kN]({{ "/assets/images/hw-fbd-global.png" | relative_url }})
 
 ## Member-Force Analysis (Method of Joints)
 
-![Free-body diagrams of joints A, H, B, I, C and J with every member force drawn as tension]({{ "/assets/images/fbd-joints.svg" | relative_url }})
-
 Every member is first assumed to be in tension, so a negative result means compression. Because the truss and loading are symmetric about the vertical line through D, only the left half needs to be solved.
 
-**Joint A** (net upward force 7.50 − 1.25 = 6.25 kN)
-```text
-ΣF_y: 6.25 + F_AH(0.8944) = 0              →  F_AH = −6.988 kN  (C)
-ΣF_x: F_AB + F_AH(0.4472) = 0              →  F_AB = +3.125 kN  (T)
-```
+![Hand-written free-body diagram and equations for joint A, giving F_AH = -6.988 kN (C) and F_AB = 3.125 kN (T)]({{ "/assets/images/hw-joint-a.png" | relative_url }})
 
-**Joint H** (no external load)
-```text
-ΣF_y: −F_AH(0.8944) − F_HB(0.8944) = 0     →  F_HB = +6.988 kN  (T)
-ΣF_x: −F_AH(0.4472) + F_HB(0.4472) + F_HI = 0
-                                            →  F_HI = −6.250 kN  (C)
-```
-
-**Joint B** (2.50 kN down)
-```text
-ΣF_y: F_HB(0.8944) + F_BI(0.8944) − 2.50 = 0  →  F_BI = −4.193 kN  (C)
-ΣF_x: −F_AB + F_BC − F_HB(0.4472) + F_BI(0.4472) = 0
-                                               →  F_BC = +8.125 kN  (T)
-```
-
-**Joint I**
-```text
-ΣF_y: −F_BI(0.8944) − F_IC(0.8944) = 0     →  F_IC = +4.193 kN  (T)
-ΣF_x: −F_HI − F_BI(0.4472) + F_IC(0.4472) + F_IJ = 0
-                                            →  F_IJ = −10.000 kN (C)
-```
-
-**Joint C** (2.50 kN down)
-```text
-ΣF_y: F_IC(0.8944) + F_CJ(0.8944) − 2.50 = 0  →  F_CJ = −1.398 kN  (C)
-ΣF_x: −F_BC + F_CD − F_IC(0.4472) + F_CJ(0.4472) = 0
-                                               →  F_CD = +10.625 kN (T)
-```
-
-**Joint J**
-```text
-ΣF_y: −F_CJ(0.8944) − F_JD(0.8944) = 0     →  F_JD = +1.398 kN  (T)
-ΣF_x: −F_IJ − F_CJ(0.4472) + F_JD(0.4472) + F_JK = 0
-                                            →  F_JK = −11.250 kN (C)
-```
+![Hand-written free-body diagrams and equations for joints H, B, I, C and J]({{ "/assets/images/hw-joints-hbicj.png" | relative_url }})
 
 **Check at joint D:** 2 × 1.398 × 0.8944 − 2.50 = 0 ✓
 
@@ -191,12 +127,7 @@ The truss works like a beam. The top and bottom members carry the bending, so th
 
 **Cross-section:** square hollow sections (SHS). Placing the material away from the centroid gives a high second moment of area I for the amount of material used, and it is the same about both axes. That makes SHS efficient for buckling-critical members.
 
-```text
-A = b² − (b − 2t)²          I = [b⁴ − (b − 2t)⁴] / 12
-
-40×40×2 mm:    A = 40² − 36² = 304 mm²     I = (40⁴ − 36⁴)/12 = 73,365 mm⁴    m = ρA = 2.386 kg/m
-30×30×2.5 mm:  A = 30² − 25² = 275 mm²     I = (30⁴ − 25⁴)/12 = 34,948 mm⁴    m = ρA = 2.159 kg/m
-```
+![Hand calculation of area, second moment of area and mass per metre for the 40x40x2 and 30x30x2.5 mm tubes]({{ "/assets/images/hw-cross-sections.png" | relative_url }})
 
 | Member group | Governing check | Section |
 |---|---|---|
@@ -209,15 +140,9 @@ A = b² − (b − 2t)²          I = [b⁴ − (b − 2t)⁴] / 12
 
 This mass covers the members of the two longitudinal trusses only. It excludes the deck, the transverse bracing between the trusses, and connection hardware (gusset plates, welds and bolts).
 
-```text
-Top members:     5 × 2.000 m = 10.000 m × 2.386 kg/m = 23.86 kg
-End diagonals:   2 × 2.236 m =  4.472 m × 2.386 kg/m = 10.67 kg
-Bottom members:  6 × 2.000 m = 12.000 m × 2.159 kg/m = 25.91 kg
-Interior diags: 10 × 2.236 m = 22.361 m × 2.159 kg/m = 48.27 kg
-                                         one truss = 108.71 kg
-                                 total (2 trusses) = 217.42 kg
-W_truss = 108.71 × 9.81 = 1066 N = 1.066 kN
-```
+![Hand calculation of total truss mass: 108.71 kg per truss and 217.42 kg for both trusses]({{ "/assets/images/hw-mass.png" | relative_url }})
+
+The weight of one truss is W_truss = 108.71 × 9.81 = 1066 N = **1.066 kN**.
 
 ## Final Verification Including Self-Weight
 
@@ -255,11 +180,7 @@ The truss was solved again by the method of joints with these joint loads:
 
 **Buckling:** each compression member is treated as a pinned–pinned Euler column, so P_cr = π²EI / L² and n_b = P_cr / |F|.
 
-```text
-40×40×2,   L = 2.000 m:  P_cr = π²(200,000)(73,365)/2000² = 36.20 kN
-40×40×2,   L = 2.236 m:  P_cr = π²(200,000)(73,365)/2236² = 28.96 kN
-30×30×2.5, L = 2.236 m:  P_cr = π²(200,000)(34,948)/2236² = 13.80 kN
-```
+![Hand calculation of Euler buckling loads: 36.2 kN, 28.96 kN and 13.80 kN]({{ "/assets/images/hw-buckling.png" | relative_url }})
 
 | Member | \|F\| (kN) | P_cr (kN) | n_b |
 |---|---|---|---|
@@ -280,23 +201,41 @@ A virtual 1 kN downward load is applied at midspan joint D. The resulting virtua
 δ_D = Σ F_i f_i L_i / (E A_i)
 ```
 
-where F_i are the real member forces (with self-weight). The virtual reactions are 0.5 kN at each support, which gives:
+where F_i are the real member forces (with self-weight) from the table above.
 
-| Members | F_i (kN) | f_i | L_i (m) | EA (kN) | F f L / EA (mm), both members |
-|---|---|---|---|---|---|
-| AB, FG | 3.368 | +0.250 | 2.000 | 55,000 | 0.061 |
-| BC, EF | 8.736 | +0.750 | 2.000 | 55,000 | 0.476 |
-| CD, DE | 11.420 | +1.250 | 2.000 | 55,000 | 1.038 |
-| HI, LM | −6.699 | −0.500 | 2.000 | 60,800 | 0.220 |
-| IJ, KL | −10.725 | −1.000 | 2.000 | 60,800 | 0.706 |
-| JK | −12.067 | −1.500 | 2.000 | 60,800 | 0.595 |
-| AH, MG | −7.531 | −0.559 | 2.236 | 60,800 | 0.310 |
-| HB, FM | 7.449 | +0.559 | 2.236 | 55,000 | 0.339 |
-| BI, LF | −4.554 | −0.559 | 2.236 | 55,000 | 0.207 |
-| IC, EL | 4.448 | +0.559 | 2.236 | 55,000 | 0.202 |
-| CJ, KE | −1.553 | −0.559 | 2.236 | 55,000 | 0.071 |
-| JD, DK | 1.448 | +0.559 | 2.236 | 55,000 | 0.066 |
-| **Total** | | | | | **4.29 mm** |
+**Virtual forces f_i.** With only the 1 kN load at D, the reactions are A_y = G_y = 0.5 kN. The joint free-body diagrams are the same as in the member-force analysis, with only the loads changed:
+
+![Hand-written unit-load setup: free-body diagram with the 1 kN virtual load at D and 0.5 kN reactions, and the method-of-joints results for every virtual member force f_i]({{ "/assets/images/hw-unit-load.png" | relative_url }})
+
+**Check at joint D:** 2 × 0.559 × 0.8944 − 1 = 0 ✓
+
+**Summing F f L by tube size.** Because the truss uses two tubes, I added up F f L separately for each tube, then divided each total by that tube's EA:
+
+| 30×30×2.5 members (EA = 55,000 kN) | F f L, both members (kN·m) |
+|---|---|
+| AB, FG | 3.368 |
+| BC, EF | 26.208 |
+| CD, DE | 57.100 |
+| HB, FM | 18.623 |
+| BI, LF | 11.385 |
+| IC, EL | 11.120 |
+| CJ, KE | 3.883 |
+| JD, DK | 3.620 |
+| **Sum** | **135.306** |
+
+| 40×40×2 members (EA = 60,800 kN) | F f L (kN·m) |
+|---|---|
+| HI, LM | 13.398 |
+| IJ, KL | 42.900 |
+| JK (one member) | 36.201 |
+| AH, MG | 18.828 |
+| **Sum** | **111.327** |
+
+```text
+δ_D = 135.306 / 55,000 + 111.327 / 60,800
+    = 0.002460 + 0.001831
+    = 0.004291 m = 4.29 mm
+```
 
 **δ_D = 4.29 mm ≤ 25 mm** ✓. D is at midspan, which is where a symmetric truss under symmetric load deflects the most.
 
@@ -337,7 +276,7 @@ Iterations 5 and 6 show that the top members and end diagonals are already at th
 
 ## Final Design and Recommendations
 
-![Final design showing 40x40x2 top members and end diagonals in red, 30x30x2.5 bottom members and interior diagonals in blue, with member forces in kN]({{ "/assets/images/warren-final.svg" | relative_url }})
+![Hand-drawn final design: Warren truss with top members and end diagonals in 40x40x2 mm SHS and all other members in 30x30x2.5 mm SHS, 2 m panels and h = 2 m]({{ "/assets/images/hw-final-design.png" | relative_url }})
 
 **Recommendation:** build two 6-panel Warren trusses, 12 m long and 2.0 m tall, spaced 2.0 m apart. Use 40×40×2 mm SHS for the top members and the end diagonals, and 30×30×2.5 mm SHS for the bottom members and interior diagonals. Both trusses together have a mass of **217.4 kg** (excluding deck, transverse bracing and connection hardware), the minimum factor of safety is **3.00**, and the midspan deflection of the idealized truss is **4.29 mm**. Every design requirement is met, and this is the lightest configuration among those evaluated. It is not proven to be the lightest possible design.
 
@@ -359,11 +298,14 @@ This project was completed with substantial help from **Claude (Anthropic's AI a
 4. Asked whether the page fits the prompt and would earn a good grade.
 5. Uploaded this assignment's PDF and asked Claude to make sure every requirement and rule is met.
 6. Asked which diagrams were needed and asked Claude to draw them.
+7. Asked what hand work to write for the unit-load deflection, then uploaded my handwritten pages and asked Claude to crop them into the matching sections.
 
 **What Claude produced:**
-- The repository setup and **all** of the page content: the text, every table, and all six diagrams (initial sketches, whole-truss free-body diagram, joint free-body diagrams, dimensioned drawing, final design drawing and cover image).
+- The repository setup, the page text, and every typed table (member forces, self-weight, yield, buckling, deflection sums, height study and iterations).
+- The cover image. Claude also drew computer versions of the other diagrams, which have since been replaced by my handwritten work.
+- Cropping my handwritten pages and placing them in the matching sections.
 - A Python computer model of the truss that Claude used behind the scenes to search options and cross-check numbers. This is not a method covered in the course, and the page does not rely on it: every number shown comes from hand methods (method of joints, method of sections, Euler buckling, the unit-load method) and can be reproduced with a calculator.
-- The method-of-joints, stress, buckling, mass and unit-load deflection calculations shown above.
+- The original calculations for the design. I then wrote out the following by hand myself, and they appear as images on this page: the initial sketches and layout comparison, the dimensioned drawing, the whole-truss and joint free-body diagrams, the method of joints, the tube properties, the mass, the buckling loads, the unit-load virtual forces and the final design drawing.
 
 **Iteration:**
 - Claude's first design used an equilateral Warren truss (h = 1.73 m), because the brief had been taken from the example page.
